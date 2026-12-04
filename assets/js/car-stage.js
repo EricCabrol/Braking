@@ -1,0 +1,167 @@
+// Reusable 3D "studio" with a car: dark floor that scrolls with the car's travel, body that can pitch,
+// wheels that spin, preset camera views. Chapters add their own arrows and markers.
+// Frame: X forward, Y up, Z to the car's right. The camera sits on the right side, so the car
+// faces right on screen, as in the 2D diagrams.
+
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+import { rootUrl } from './shell.js';
+
+const VIEWS = {
+  quarter: { pos: [3.6, 1.7, 6.4], target: [0, 0.55, 0] },
+  side: { pos: [0, 0.7, 8.6], target: [0, 0.6, 0] },
+};
+const TILE = 2; // m, floor grid pitch
+
+function gridTexture() {
+  const n = 256, c = document.createElement('canvas');
+  c.width = c.height = n;
+  const g = c.getContext('2d');
+  g.fillStyle = '#1b1b1b'; g.fillRect(0, 0, n, n);
+  g.fillStyle = '#2c2c2c'; g.fillRect(0, 0, n, 2); g.fillRect(0, 0, 2, n);
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 8;
+  return tex;
+}
+
+export function createCarStage(el, { model = 'alpine_a110' } = {}) {
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.0;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  el.prepend(renderer.domElement);
+  // HTML labels (values next to arrows), drawn over the canvas, under the page's own overlays
+  const labels = new CSS2DRenderer();
+  labels.domElement.className = 'stage-labels';
+  renderer.domElement.after(labels.domElement);
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x181818);
+  scene.fog = new THREE.Fog(0x181818, 9, 26);
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.7;
+
+  const key = new THREE.DirectionalLight(0xffffff, 2.2);
+  key.position.set(3, 7, 4);
+  key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048);
+  Object.assign(key.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 1, far: 20 });
+  key.shadow.radius = 4;
+  scene.add(key, new THREE.HemisphereLight(0xffffff, 0x202020, 0.5));
+
+  const grid = gridTexture();
+  grid.repeat.set(60 / TILE, 60 / TILE);
+  const floor = new THREE.Mesh(
+    new THREE.PlaneGeometry(60, 60),
+    new THREE.MeshStandardMaterial({ map: grid, roughness: 0.85, metalness: 0 }),
+  );
+  floor.rotation.x = -Math.PI / 2;
+  floor.receiveShadow = true;
+  scene.add(floor);
+
+  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+  const controls = new OrbitControls(camera, renderer.domElement);
+  Object.assign(controls, {
+    enableDamping: true, enablePan: false, minDistance: 3.5, maxDistance: 14,
+    maxPolarAngle: Math.PI / 2 - 0.04,
+  });
+
+  // car = wheels + pivot; pivot rotates (pitch) and carries bodyRoot (body model + chapter markers)
+  const car = new THREE.Group(), pivot = new THREE.Group(), bodyRoot = new THREE.Group();
+  pivot.add(bodyRoot); car.add(pivot); scene.add(car);
+  const wheels = [];
+  const geom = { xFront: 1.15, xRear: -1.25, radius: 0.3, trackHalf: 0.77 };
+
+  const loader = new GLTFLoader(), base = rootUrl('assets/models/');
+  const load = url => new Promise((res, rej) => loader.load(url, res, undefined, rej));
+  const ready = Promise.all([load(`${base}${model}.glb`), load(`${base}${model}_wheels.glb`)]).then(([b, w]) => {
+    b.scene.traverse(o => { if (o.isMesh) o.castShadow = true; });
+    bodyRoot.add(b.scene);
+    for (const name of ['wheel_fl', 'wheel_fr', 'wheel_rl', 'wheel_rr']) {
+      const node = w.scene.getObjectByName(name);
+      if (!node) continue;
+      node.traverse(o => { if (o.isMesh) o.castShadow = true; });
+      car.add(node); // keeps its own translation: wheel centre
+      wheels.push(node);
+    }
+    const front = wheels.filter(n => n.name.includes('_f')), rear = wheels.filter(n => n.name.includes('_r'));
+    const avg = (arr, k) => arr.reduce((s, n) => s + n.position[k], 0) / arr.length;
+    geom.xFront = avg(front, 'x');
+    geom.xRear = avg(rear, 'x');
+    geom.radius = avg(wheels, 'y');
+    geom.trackHalf = Math.abs(front[0].position.z);
+    return geom;
+  });
+
+  // camera views, with a short eased move
+  let move = null;
+  function setView(name, instant = false) {
+    const v = VIEWS[name];
+    const to = { pos: new THREE.Vector3(...v.pos), target: new THREE.Vector3(...v.target) };
+    if (instant) { camera.position.copy(to.pos); controls.target.copy(to.target); controls.update(); return; }
+    move = { from: { pos: camera.position.clone(), target: controls.target.clone() }, to, t: 0 };
+  }
+  setView('quarter', true);
+
+  function setPitch(theta, px, py) {
+    pivot.position.set(px, py, 0);
+    bodyRoot.position.set(-px, -py, 0);
+    pivot.rotation.z = theta;
+  }
+  function spinWheels(angle) { for (const w of wheels) w.rotation.z = -angle; }
+  function setTravel(d) { grid.offset.x = (d / TILE) % 1; }
+
+  // render loop, only while the stage is on screen
+  const frameFns = [];
+  const clock = new THREE.Clock();
+  function frame() {
+    const dt = Math.min(clock.getDelta(), 0.25);
+    if (move) {
+      move.t = Math.min(1, move.t + dt / 0.8);
+      const k = 1 - Math.pow(1 - move.t, 3);
+      camera.position.lerpVectors(move.from.pos, move.to.pos, k);
+      controls.target.lerpVectors(move.from.target, move.to.target, k);
+      if (move.t >= 1) move = null;
+    }
+    for (const fn of frameFns) fn(dt);
+    controls.update();
+    renderer.render(scene, camera);
+    labels.render(scene, camera);
+  }
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) { clock.getDelta(); renderer.setAnimationLoop(frame); }
+    else renderer.setAnimationLoop(null);
+  }).observe(el);
+
+  new ResizeObserver(() => {
+    const w = el.clientWidth, h = el.clientHeight;
+    renderer.setSize(w, h);
+    labels.setSize(w, h);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }).observe(el);
+
+  // an HTML label attached to a 3D point; cx, cy: which point of the label sits on the anchor
+  // (0, 0) lower left, (1, 1) upper right
+  function label(cls, cx = 0.5, cy = 0.5) {
+    const div = document.createElement('div');
+    div.className = 'lbl ' + cls;
+    const o = new CSS2DObject(div);
+    o.center.set(cx, cy);
+    return o;
+  }
+
+  return {
+    THREE, scene, camera, car, bodyRoot, wheels, geom, ready,
+    setView, setPitch, spinWheels, setTravel, label,
+    onFrame: fn => frameFns.push(fn),
+  };
+}

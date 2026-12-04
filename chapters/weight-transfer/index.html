@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report de charge</title>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="chapter.css">
+<script type="importmap">
+{ "imports": { "three": "../../vendor/three/three.module.js", "three/addons/": "../../vendor/three/jsm/" } }
+</script>
+<script src="../../assets/js/mathjax-config.js"></script>
+<script src="../../vendor/mathjax/tex-svg.js" defer></script>
+</head>
+<body>
+<header id="site-header"></header>
+
+<main>
+  <!-- ============ hero ============ -->
+  <section class="hero chapter-hero">
+    <div class="wrap">
+      <span class="label red"><span data-ui="chapter"></span> <span data-chapter-number></span> · <span data-i18n="kicker"></span></span>
+      <h1 class="display-xl" data-i18n="title"></h1>
+      <p class="lead" data-i18n="lead"></p>
+      <div id="prereq"></div>
+    </div>
+  </section>
+
+  <!-- ============ lab: 3D + controls ============ -->
+  <section class="lab">
+    <div class="lab-grid">
+      <div class="stage" id="stage">
+        <span class="badge red lift" id="lift" hidden data-i18n="warn.lift"></span>
+        <div class="views">
+          <button class="chip" type="button" data-view="quarter" aria-pressed="true" data-i18n="view.quarter"></button>
+          <button class="chip" type="button" data-view="side" aria-pressed="false" data-i18n="view.side"></button>
+        </div>
+        <div class="hud specs">
+          <div class="spec"><div class="value" id="h-speed">0</div><span class="label" data-i18n="hud.speed"></span></div>
+          <div class="spec"><div class="value" id="h-decel">0</div><span class="label" data-i18n="hud.decel"></span></div>
+          <div class="spec"><div class="value red" id="h-front">0</div><span class="label" data-i18n="hud.front"></span></div>
+          <div class="spec"><div class="value" id="h-rear">0</div><span class="label" data-i18n="hud.rear"></span></div>
+        </div>
+      </div>
+
+      <aside class="panel">
+        <span class="label" data-i18n="lab.kicker"></span>
+        <h2 class="display-md" data-i18n="lab.title"></h2>
+        <p class="caption" data-i18n="lab.how"></p>
+        <button class="btn play" id="play" type="button" data-i18n="lab.play"></button>
+
+        <span class="label sub" data-i18n="lab.presets"></span>
+        <div class="presets" id="presets"></div>
+        <div id="fields"></div>
+
+        <div class="outs">
+          <div><span class="label" data-i18n="out.dP"></span><b id="o-dP"></b></div>
+          <div><span class="label" data-i18n="out.dPpct"></span><b id="o-dPpct"></b></div>
+        </div>
+      </aside>
+    </div>
+    <div class="wrap stage-notes">
+      <p class="caption" data-i18n="legend"></p>
+      <p class="caption" data-i18n="credit"></p>
+    </div>
+  </section>
+
+  <!-- ============ chart ============ -->
+  <section class="band">
+    <div class="wrap cols-2">
+      <div>
+        <span class="label" data-i18n="chart.kicker"></span>
+        <h2 class="display-lg" data-i18n="chart.title"></h2>
+        <div data-i18n="chart.text"></div>
+      </div>
+      <figure class="chart">
+        <svg id="chart" viewBox="0 0 560 340" role="img"></svg>
+        <figcaption class="chart-legend caption">
+          <span><i class="ln red"></i><span data-i18n="chart.front"></span></span>
+          <span><i class="ln white"></i><span data-i18n="chart.rear"></span></span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ model ============ -->
+  <section class="band">
+    <div class="wrap">
+      <span class="label" data-i18n="model.kicker"></span>
+      <h2 class="display-lg" data-i18n="model.title"></h2>
+      <div class="cols-2">
+        <figure class="schema">
+          <!-- drawn to scale (130 px/m) from the Alpine preset: L 2.42 m, 44 % front, h 0.46 m, wheel r 0.31 m.
+               Ground y = 260, rear axle x = 175, front axle x = 490, G (314, 200). Car faces right. -->
+          <svg viewBox="0 0 720 360" role="img" aria-labelledby="schema-cap">
+            <defs>
+              <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 0 L10 5 L0 10 z" fill="context-stroke"/>
+              </marker>
+            </defs>
+
+            <!-- direction of travel -->
+            <g class="dir">
+              <text x="700" y="44" text-anchor="end" data-i18n="schema.dir"></text>
+              <line x1="590" y1="58" x2="700" y2="58" marker-end="url(#ah)"/>
+            </g>
+
+            <!-- dimensions -->
+            <g class="dim">
+              <line x1="175" y1="28" x2="175" y2="176"/><line x1="490" y1="28" x2="490" y2="176"/><line x1="314" y1="52" x2="314" y2="188"/>
+              <line x1="175" y1="38" x2="490" y2="38" marker-start="url(#ah)" marker-end="url(#ah)"/>
+              <line x1="175" y1="64" x2="314" y2="64" marker-start="url(#ah)" marker-end="url(#ah)"/>
+              <line x1="314" y1="64" x2="490" y2="64" marker-start="url(#ah)" marker-end="url(#ah)"/>
+            </g>
+            <g class="dimtxt">
+              <text x="328" y="32">L</text><text x="240" y="58">b</text><text x="398" y="58">a</text>
+            </g>
+
+            <!-- ground -->
+            <line class="ground" x1="20" y1="260" x2="700" y2="260"/>
+
+            <!-- body: Alpine A110 silhouette (line art, facing right). Its wheel arches are centred at
+                 (66.8, 81.15) and (271.25, 81.15) in the drawing's units (viewBox 342.85 x 97);
+                 scale 315/204.45 = 1.5407 puts them on the axles (175, 220) and (490, 220). -->
+            <image class="car" href="../../assets/img/alpine-a110-side.svg" x="72.08" y="94.97" width="528.2" height="149.45"/>
+
+            <!-- wheels with brake discs -->
+            <g transform="translate(175 220)"><circle class="tyre" r="40"/><circle class="rim" r="28"/><circle class="disc" r="20"/><circle class="hub" r="4"/></g>
+            <g transform="translate(490 220)"><circle class="tyre" r="40"/><circle class="rim" r="28"/><circle class="disc" r="20"/><circle class="hub" r="4"/></g>
+
+            <!-- height of G, drawn over the body -->
+            <g class="dim on-body">
+              <line x1="262" y1="260" x2="262" y2="200" marker-start="url(#ah)" marker-end="url(#ah)"/>
+              <line x1="262" y1="200" x2="303" y2="200"/>
+            </g>
+            <g class="dimtxt on-body"><text x="246" y="236">h</text></g>
+
+            <!-- forces -->
+            <line class="f white" x1="314" y1="200" x2="394" y2="200" marker-end="url(#ah)"/>
+            <text class="ft" x="400" y="206">Mγ</text>
+            <line class="f grey" x1="314" y1="200" x2="314" y2="296" marker-end="url(#ah)"/>
+            <text class="ft" x="322" y="300">Mg</text>
+            <line class="f grey" x1="175" y1="344" x2="175" y2="264" marker-end="url(#ah)"/>
+            <line class="f red" x1="490" y1="344" x2="490" y2="264" marker-end="url(#ah)"/>
+            <text class="ft" x="185" y="326">P<tspan class="sub" dy="5" data-i18n="sym.rear"></tspan></text>
+            <text class="ft red" x="500" y="326">P<tspan class="sub" dy="5" data-i18n="sym.front"></tspan></text>
+            <line class="f grey thin" x1="175" y1="260" x2="127" y2="260" marker-end="url(#ah)"/>
+            <line class="f grey thin" x1="490" y1="260" x2="430" y2="260" marker-end="url(#ah)"/>
+            <text class="ft small" x="100" y="282">F<tspan class="sub" dy="4" data-i18n="sym.rear"></tspan></text>
+            <text class="ft small" x="410" y="282">F<tspan class="sub" dy="4" data-i18n="sym.front"></tspan></text>
+
+            <!-- centre of gravity -->
+            <g transform="translate(314 200)">
+              <circle r="9" fill="#181818" stroke="#fff" stroke-width="1.5"/>
+              <path d="M0 0 L9 0 A9 9 0 0 1 0 9 Z M0 0 L-9 0 A9 9 0 0 1 0 -9 Z" fill="#fff"/>
+            </g>
+            <text class="ft" x="290" y="186">G</text>
+          </svg>
+          <figcaption class="caption" id="schema-cap" data-i18n="schema.caption"></figcaption>
+          <p class="caption schema-credit" data-i18n="schema.credit"></p>
+        </figure>
+        <div>
+          <div data-i18n="model.intro"></div>
+          <div class="eq" data-i18n="model.static"></div>
+          <div class="eq" data-i18n="model.moment"></div>
+          <div class="eq" data-i18n="model.result"></div>
+          <div data-i18n="model.ratio"></div>
+          <div data-i18n="model.hyp"></div>
+        </div>
+      </div>
+      <div class="cols-2">
+        <div class="note"><span class="label red" data-i18n="note.L.label"></span><div data-i18n="note.L"></div></div>
+        <div class="note"><span class="label red" data-i18n="note.susp.label"></span><div data-i18n="note.susp"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ track ============ -->
+  <section class="livery">
+    <div class="wrap">
+      <span class="label" data-i18n="track.kicker"></span>
+      <h2 class="display-lg" data-i18n="track.title"></h2>
+      <div class="cols-2 track-text" data-i18n="track.text"></div>
+    </div>
+  </section>
+
+  <!-- ============ takeaways ============ -->
+  <section class="light band">
+    <div class="wrap">
+      <span class="label" data-i18n="takeaways.kicker"></span>
+      <h2 class="display-lg" data-i18n="takeaways.title"></h2>
+      <ol class="takeaways">
+        <li><div data-i18n="takeaways.1"></div></li>
+        <li><div data-i18n="takeaways.2"></div></li>
+        <li><div data-i18n="takeaways.3"></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <nav id="chapter-nav"></nav>
+</main>
+
+<footer id="site-footer"></footer>
+<script type="module" src="chapter.js"></script>
+</body>
+</html>

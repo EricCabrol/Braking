@@ -1,0 +1,12 @@
+# Local Claude Code settings (per machine)
+.claude/settings.local.json
+
+# Python (local server, future scripts)
+.venv/
+__pycache__/
+
+# OS / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/

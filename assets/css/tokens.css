@@ -1,0 +1,68 @@
+/* Design tokens, from the "Ferrari-inspired (Eric)" design system (Claude artifact).
+   Two additions for a course read on screen: --body-read (lighter grey for long text)
+   and the larger --fs-read body size. */
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/inter-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  /* colour */
+  --primary: #da291c;          /* Rosso Corsa: the only saturated colour */
+  --primary-active: #b01e0a;
+  --accent-yellow: #f6e500;    /* focus ring only */
+  --canvas: #181818;
+  --canvas-elevated: #303030;
+  --canvas-light: #ffffff;
+  --surface-soft-light: #f7f7f7;
+  --hairline: #303030;
+  --hairline-on-light: #d2d2d2;
+  --ink: #ffffff;
+  --body: #969696;
+  --body-read: #b9b9b9;        /* addition: long text on canvas (about 9:1) */
+  --body-on-light: #181818;
+  --muted: #666666;
+  --muted-soft: #8f8f8f;
+  --on-primary: #ffffff;
+  --semantic-info: #4c98b9;
+
+  /* type */
+  --font: "Inter", -apple-system, system-ui, sans-serif;
+  --fs-mega: clamp(44px, 7vw, 80px);
+  --fs-xl: clamp(36px, 5vw, 56px);
+  --fs-lg: clamp(28px, 3.4vw, 36px);
+  --fs-md: 26px;
+  --fs-read: 17px;             /* addition: course text, above body-md 14 px */
+  --fs-body: 14px;
+  --fs-caption: 12px;
+  --fs-label: 11px;
+
+  /* space */
+  --space-xxxs: 4px;
+  --space-xxs: 8px;
+  --space-xs: 16px;
+  --space-sm: 24px;
+  --space-md: 32px;
+  --space-lg: 48px;
+  --space-xl: 64px;
+  --space-xxl: 96px;
+  --space-super: 128px;
+
+  --content: 1280px;
+  --radius-sm: 4px;
+}

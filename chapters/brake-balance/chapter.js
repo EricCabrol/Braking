@@ -17,7 +17,7 @@ const PRESETS = {
   suv: { M: 2100, f: 0.53, h: 0.70, L: 2.90, beta: 0.78 },
   proto: { M: 950, f: 0.45, h: 0.30, L: 2.75, beta: 0.58 },
 };
-const SURFACES = { dry: 1.0, wet: 0.7, snow: 0.35, ice: 0.1 };
+const SURFACES = { dry: 1.0, wet: 0.7, snow: 0.35 };
 const FIELDS = [
   { k: 'beta', min: 0.4, max: 0.95, step: 0.01, cls: 'red', out: v => `${fmt(v * 100)} %` },
   { k: 'f', min: 0.35, max: 0.7, step: 0.01, out: v => `${fmt(v * 100)} %` },

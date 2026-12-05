@@ -5,7 +5,8 @@
 
 /* ---------- lab ---------- */
 .lab { border-top: 1px solid var(--hairline); }
-.lab-grid { display: grid; grid-template-columns: 1fr 380px; height: min(80vh, 760px); min-height: 520px; }
+/* settings panel on the left, 3D stage on the right */
+.lab-grid { display: grid; grid-template-columns: 380px 1fr; height: min(80vh, 760px); min-height: 520px; }
 .stage { position: relative; min-height: 460px; overflow: hidden; background: var(--canvas); }
 .stage canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; touch-action: none; }
 .stage .views { position: absolute; top: var(--space-xs); right: var(--space-xs); display: flex; gap: var(--space-xxs); }
@@ -19,7 +20,7 @@
 .stage .hud { gap: var(--space-xs) var(--space-md); }
 .stage .hud .value { font-size: clamp(26px, 2.8vw, 40px); }
 
-.panel { border-left: 1px solid var(--hairline); padding: var(--space-md) var(--space-sm); background: var(--canvas); overflow-y: auto; }
+.panel { border-right: 1px solid var(--hairline); padding: var(--space-md) var(--space-sm); background: var(--canvas); overflow-y: auto; }
 .panel h2 { margin: var(--space-xxs) 0 var(--space-xxs); }
 .panel .play { width: 100%; margin: var(--space-xs) 0 var(--space-sm); }
 .panel .label.sub { display: block; margin-bottom: var(--space-xxs); }
@@ -39,8 +40,8 @@
 @media (max-width: 1000px) {
   .lab-grid { grid-template-columns: 1fr; height: auto; }
   .panel { overflow: visible; }
-  .stage { min-height: 62vh; }
-  .panel { border-left: 0; border-top: 1px solid var(--hairline); }
+  .stage { min-height: 62vh; order: -1; } /* one column: the car first, then the settings */
+  .panel { border-right: 0; border-top: 1px solid var(--hairline); }
   .stage .hud .value { font-size: 28px; }
 }
 

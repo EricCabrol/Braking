@@ -13,7 +13,6 @@
   "surface.dry": "Sec · <span class='sym'>μ</span> 1,0",
   "surface.wet": "Mouillé · <span class='sym'>μ</span> 0,7",
   "surface.snow": "Neige · <span class='sym'>μ</span> 0,35",
-  "surface.ice": "Verglas · <span class='sym'>μ</span> 0,1",
   "lab.presets": "Véhicule type",
   "preset.alpine": "Alpine A110",
   "preset.compact": "Compacte traction",

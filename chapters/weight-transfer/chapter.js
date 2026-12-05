@@ -1,4 +1,4 @@
-// Chapter "Weight transfer": 3D lab (emergency stop + sliders), load-vs-deceleration chart.
+// Chapter "Weight transfer": 3D lab (braking run + sliders), load-vs-deceleration chart.
 import { initPage, t, fmt, onLang } from '../../assets/js/shell.js';
 import { createCarStage } from '../../assets/js/car-stage.js';
 

@@ -6,8 +6,8 @@
 
   "lab.kicker": "Laboratoire",
   "lab.title": "Freinez, et regardez les charges.",
-  "lab.how": "Lancez un freinage d’urgence depuis 100 km/h, ou réglez la décélération à la main. Faites tourner la vue à la souris.",
-  "lab.play": "Freinage d’urgence",
+  "lab.how": "Lancez un freinage depuis 100 km/h, ou réglez la décélération à la main. Faites tourner la vue à la souris.",
+  "lab.play": "Freinage",
   "lab.playing": "Freinage en cours…",
   "lab.presets": "Véhicule type",
   "preset.alpine": "Alpine A110",

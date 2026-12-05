@@ -3,7 +3,6 @@
 /* ---------- lab in three columns: settings | 3D | diagram, to watch the car and the chart together ---------- */
 .lab-chart { display: flex; flex-direction: column; justify-content: center; padding: var(--space-sm); background: var(--canvas); min-width: 0; }
 @media (min-width: 1001px) {
-  .lab-grid.three .panel { border-left: 0; border-right: 1px solid var(--hairline); }
   .lab-chart { border-left: 1px solid var(--hairline); }
 }
 @media (min-width: 1300px) {

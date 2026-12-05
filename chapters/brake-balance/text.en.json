@@ -13,7 +13,6 @@
   "surface.dry": "Dry · <span class='sym'>μ</span> 1.0",
   "surface.wet": "Wet · <span class='sym'>μ</span> 0.7",
   "surface.snow": "Snow · <span class='sym'>μ</span> 0.35",
-  "surface.ice": "Ice · <span class='sym'>μ</span> 0.1",
   "lab.presets": "Vehicle",
   "preset.alpine": "Alpine A110",
   "preset.compact": "FWD compact",

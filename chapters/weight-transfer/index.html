@@ -30,20 +30,6 @@
   <!-- ============ lab: 3D + controls ============ -->
   <section class="lab">
     <div class="lab-grid">
-      <div class="stage" id="stage">
-        <span class="badge red lift" id="lift" hidden data-i18n="warn.lift"></span>
-        <div class="views">
-          <button class="chip" type="button" data-view="quarter" aria-pressed="true" data-i18n="view.quarter"></button>
-          <button class="chip" type="button" data-view="side" aria-pressed="false" data-i18n="view.side"></button>
-        </div>
-        <div class="hud specs">
-          <div class="spec"><div class="value" id="h-speed">0</div><span class="label" data-i18n="hud.speed"></span></div>
-          <div class="spec"><div class="value" id="h-decel">0</div><span class="label" data-i18n="hud.decel"></span></div>
-          <div class="spec"><div class="value red" id="h-front">0</div><span class="label" data-i18n="hud.front"></span></div>
-          <div class="spec"><div class="value" id="h-rear">0</div><span class="label" data-i18n="hud.rear"></span></div>
-        </div>
-      </div>
-
       <aside class="panel">
         <span class="label" data-i18n="lab.kicker"></span>
         <h2 class="display-md" data-i18n="lab.title"></h2>
@@ -59,6 +45,20 @@
           <div><span class="label" data-i18n="out.dPpct"></span><b id="o-dPpct"></b></div>
         </div>
       </aside>
+
+      <div class="stage" id="stage">
+        <span class="badge red lift" id="lift" hidden data-i18n="warn.lift"></span>
+        <div class="views">
+          <button class="chip" type="button" data-view="quarter" aria-pressed="true" data-i18n="view.quarter"></button>
+          <button class="chip" type="button" data-view="side" aria-pressed="false" data-i18n="view.side"></button>
+        </div>
+        <div class="hud specs">
+          <div class="spec"><div class="value" id="h-speed">0</div><span class="label" data-i18n="hud.speed"></span></div>
+          <div class="spec"><div class="value" id="h-decel">0</div><span class="label" data-i18n="hud.decel"></span></div>
+          <div class="spec"><div class="value red" id="h-front">0</div><span class="label" data-i18n="hud.front"></span></div>
+          <div class="spec"><div class="value" id="h-rear">0</div><span class="label" data-i18n="hud.rear"></span></div>
+        </div>
+      </div>
     </div>
     <div class="wrap stage-notes">
       <p class="caption" data-i18n="legend"></p>

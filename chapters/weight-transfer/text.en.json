@@ -6,8 +6,8 @@
 
   "lab.kicker": "Lab",
   "lab.title": "Brake, and watch the loads.",
-  "lab.how": "Run an emergency stop from 100 km/h, or set the deceleration by hand. Drag to orbit the view.",
-  "lab.play": "Emergency stop",
+  "lab.how": "Brake from 100 km/h, or set the deceleration by hand. Drag to orbit the view.",
+  "lab.play": "Brake",
   "lab.playing": "Braking…",
   "lab.presets": "Vehicle",
   "preset.alpine": "Alpine A110",

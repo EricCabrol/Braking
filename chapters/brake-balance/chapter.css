@@ -8,8 +8,8 @@
 }
 @media (min-width: 1300px) {
   .lab-grid.three { grid-template-columns: 300px minmax(0, 1.25fr) minmax(0, 1fr); }
-  /* a narrower stage: four HUD values on one row */
-  .lab-grid.three .stage .hud { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-xs); }
+  /* a narrower stage: the three HUD values on one row */
+  .lab-grid.three .stage .hud { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xs); }
   .lab-grid.three .stage .hud .value { font-size: clamp(22px, 1.9vw, 34px); }
   .lab-grid.three .stage .hud .value small { font-size: 13px; }
 }
@@ -23,23 +23,16 @@
   .lab-chart { border-top: 1px solid var(--hairline); }
 }
 
-/* ---------- braking demand gauge, at the right of the stage (the rear arrows point left) ---------- */
-.gauge {
-  position: absolute; right: var(--space-sm); top: 64px; bottom: 150px; text-align: right;
-  display: flex; flex-direction: column; align-items: flex-end; gap: 6px; pointer-events: none;
+/* ---------- braking demand slider: the white tick is the first lock ---------- */
+.panel .demand { margin: var(--space-xs) 0 var(--space-md); }
+.panel .demand output { color: var(--primary); font-size: 22px; }
+.demand-track { position: relative; padding-bottom: 22px; }
+/* thumb is 14 px wide: its centre runs from 7 px to (100 % - 7 px) */
+.demand-track .tick { position: absolute; top: 5px; width: 2px; height: 14px; margin-left: -1px; background: #fff; pointer-events: none; }
+.demand-track .tick span {
+  position: absolute; top: 18px; left: 50%; transform: translateX(-50%); white-space: nowrap;
+  font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #fff;
 }
-.gauge-top { font-size: 12px; font-weight: 600; color: var(--body); font-variant-numeric: tabular-nums; }
-.gauge-bar { position: relative; flex: 1; width: 14px; background: rgba(255, 255, 255, 0.06); border: 1px solid #3a3a3a; }
-.gauge-fill { position: absolute; left: 0; right: 0; bottom: 0; height: 0; background: var(--primary); }
-.gauge-mark { position: absolute; right: -5px; width: 24px; border-top: 2px solid #fff; }
-.gauge-mark span {
-  position: absolute; right: 30px; top: -8px; white-space: nowrap;
-  font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #fff;
-}
-.gauge-val { font-size: 22px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
-.gauge-val small { font-size: 13px; font-weight: 500; color: var(--body); margin-left: 2px; }
-.gauge .label { max-width: 110px; }
-@media (max-width: 1000px) { .gauge { bottom: 130px; } }
 
 /* HUD: an axle that has locked */
 .stage .hud .value .locked { color: var(--primary); font-size: 0.6em; letter-spacing: 1px; text-transform: uppercase; }

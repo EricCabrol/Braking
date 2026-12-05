@@ -1,15 +1,11 @@
-// Chapter "Brake balance": 3D lab (emergency stop until the first axle locks) and the ideal braking diagram.
+// Chapter "Brake balance": 3D lab (braking demand set by a slider, which axle locks first) and the ideal braking diagram.
 // All forces are shares of the weight Mg, decelerations are in g (z = gamma / g).
 import { initPage, t, fmt, onLang } from '../../assets/js/shell.js';
 import { createCarStage } from '../../assets/js/car-stage.js';
 
 const G = 9.81;
-const V0 = 130 / 3.6;                 // braking from 130 km/h: speed is left for the spin after the slow ramp
-const V_REF = 100 / 3.6;              // speed at which the yaw instability has its reference strength
 const N_PER_M = 12000;                // arrow scale: 12 kN per metre
-const RAMP_TIME = 3.5;                // s: the driver squeezes the pedal slowly, the first lock comes after this
 const LOCKED = 0.8;                   // a locked wheel slides with about 80 % of the peak grip
-const MAX_BRAKE_TIME = 9;             // s: on ice a full stop would last half a minute
 const PITCH_SHOW = 1.5;               // display magnification of the pitch (legend says so)
 const PITCH_PER_G = 1.5 * PITCH_SHOW * Math.PI / 180;
 const PITCH_W = 2 * Math.PI * 1.6, PITCH_Z = 0.35;
@@ -29,11 +25,9 @@ const FIELDS = [
   { k: 'L', min: 1.8, max: 3.4, step: 0.01, out: v => `${fmt(v, 2)} m` },
 ];
 
-const p = { ...PRESETS.alpine, mu: SURFACES.dry };
-const sim = {
-  playing: false, phase: '', tp: 0, v: 0, rate: 0, zd: 0, z: 0, TF: 0, TR: 0, lockF: false, lockR: false,
-  travel: 0, spinF: 0, spinR: 0, th: 0, thd: 0, yaw: 0, yawd: 0,
-};
+// r: braking demand as a share of mu, so the slider covers the same useful range on every surface
+const p = { ...PRESETS.alpine, mu: SURFACES.dry, r: 0.6 };
+const sim = { zd: 0, z: 0, TF: 0, TR: 0, lockF: false, lockR: false, th: 0, thd: 0 };
 const $ = id => document.getElementById(id);
 
 // ---------------------------------------------------------------- physics
@@ -52,24 +46,29 @@ function firstLock(mu = p.mu) {
 
 // deceleration and axle forces for a braking demand zd. A locked axle gives LOCKED * mu * its load,
 // and its load depends on the deceleration it creates: linear, so each case is solved exactly.
-function forces(zd) {
+function forces(zd, lockF, lockR) {
   const ml = LOCKED * p.mu, c = chi();
   let z;
-  if (sim.lockF && sim.lockR) z = ml;
-  else if (sim.lockF) z = (ml * p.f + (1 - p.beta) * zd) / (1 - ml * c);
-  else if (sim.lockR) z = (p.beta * zd + ml * (1 - p.f)) / (1 + ml * c);
+  if (lockF && lockR) z = ml;
+  else if (lockF) z = (ml * p.f + (1 - p.beta) * zd) / (1 - ml * c);
+  else if (lockR) z = (p.beta * zd + ml * (1 - p.f)) / (1 + ml * c);
   else z = zd;
   return {
     z,
-    TF: sim.lockF ? ml * loadF(z) : p.beta * zd,
-    TR: sim.lockR ? ml * loadR(z) : (1 - p.beta) * zd,
+    TF: lockF ? ml * loadF(z) : p.beta * zd,
+    TR: lockR ? ml * loadR(z) : (1 - p.beta) * zd,
   };
 }
 
-// at rest the lab shows the instant just before the first lock
-function idle() {
-  const z = firstLock().z;
-  Object.assign(sim, { zd: z, z, TF: p.beta * z, TR: (1 - p.beta) * z, lockF: false, lockR: false });
+// state for the demand on the slider: past the first lock, that axle slides; the other may lock too
+function solve() {
+  const zd = p.r * p.mu, fl = firstLock();
+  let lockF = zd > fl.z && fl.axle === 'front', lockR = zd > fl.z && fl.axle === 'rear';
+  let s = forces(zd, lockF, lockR);
+  if (lockF && (1 - p.beta) * zd > p.mu * loadR(s.z)) lockR = true;
+  if (lockR && p.beta * zd > p.mu * loadF(s.z)) lockF = true;
+  s = forces(zd, lockF, lockR);
+  Object.assign(sim, s, { zd, lockF, lockR });
 }
 
 // ---------------------------------------------------------------- controls
@@ -82,6 +81,7 @@ $('fields').innerHTML = FIELDS.map(f => `<div class="field">
   <input type="range" class="${f.cls || ''}" id="r-${f.k}" min="${f.min}" max="${f.max}" step="${f.step}" value="${p[f.k]}">
 </div>`).join('');
 
+$('r-zd').addEventListener('input', e => { p.r = +e.target.value; refresh(); });
 FIELDS.forEach(f => $(`r-${f.k}`).addEventListener('input', e => { p[f.k] = +e.target.value; refresh(); }));
 document.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => {
   Object.assign(p, PRESETS[b.dataset.preset]);
@@ -105,8 +105,14 @@ function refresh() {
   $('o-zlock').textContent = `${fmt(fl.z, 2)} g`;
   $('o-used').textContent = `${fmt(100 * fl.z / p.mu)} %`;
   $('o-zstar').textContent = zs <= 0 ? t('out.never') : zs > 2 ? '> 2 g' : `${fmt(zs, 2)} g`;
-  if (!sim.playing) idle();
+
+  // demand slider: value in g, tick at the first lock (the thumb centre runs from 7 px to 100 % - 7 px)
+  solve();
+  $('o-zd').textContent = `${fmt(sim.zd, 2)} g`;
+  const k = fl.z / p.mu / +$('r-zd').max;
+  $('tick').style.left = `calc(7px + ${k} * (100% - 14px))`;
   drawChart();
+  hud();
 }
 
 // ---------------------------------------------------------------- ideal braking diagram
@@ -170,30 +176,22 @@ function drawChart() {
 
   // critical point z*
   const zs = zStar();
-  let cx = -1e3, cy = -1e3;
   if (zs > 0 && b * zs < XMAX && (1 - b) * zs < YMAX) {
-    [cx, cy] = [X(b * zs), Y((1 - b) * zs)];
+    const [cx, cy] = [X(b * zs), Y((1 - b) * zs)];
     const right = b * zs < XMAX * 0.7;
     s += `<circle class="star" cx="${cx}" cy="${cy}" r="6"/>
       <text class="star-label" x="${cx + (right ? 12 : -12)}" y="${cy + 18}" text-anchor="${right ? 'start' : 'end'}">z* = ${fmt(zs, 2)} g</text>`;
   }
 
-  // operating point: just before the first lock at rest, the live forces during a stop
+  // operating point: the forces for the demand on the slider (off the red line once an axle slides)
   if (sim.TF + sim.TR > 1e-3) {
-    const [ox, oy] = [X(Math.min(sim.TF, XMAX)), Y(Math.min(sim.TR, YMAX))];
-    s += `<circle class="op" cx="${ox}" cy="${oy}" r="7"/>`;
-    // label on the side away from z*: below right before it (front lock), above left after it (rear lock)
-    const before = firstLock(p.mu).axle === 'front', near = Math.hypot(ox - cx, oy - cy) < 24;
-    if (!sim.playing && !near) s += before
-      ? `<text class="op-label" x="${ox + 12}" y="${oy + 20}">${t('chart.lock')}</text>`
-      : `<text class="op-label" x="${ox - 12}" y="${oy - 10}" text-anchor="end">${t('chart.lock')}</text>`;
+    s += `<circle class="op" cx="${X(Math.min(sim.TF, XMAX))}" cy="${Y(Math.min(sim.TR, YMAX))}" r="7"/>`;
   }
   $('chart').innerHTML = s;
 }
 
 // ---------------------------------------------------------------- HUD
 function hud() {
-  $('h-speed').innerHTML = sim.playing ? `${fmt(sim.v * 3.6)}<small>km/h</small>` : `—<small>km/h</small>`;
   $('h-decel').innerHTML = `${fmt(sim.z, 2)}<small>g</small>`;
   // grip used by each axle: braking force / (mu * load); 100 % = about to lock
   const used = (T, P, locked) => locked ? `<span class="locked">${t('hud.locked')}</span>`
@@ -201,54 +199,8 @@ function hud() {
   $('h-front').innerHTML = used(sim.TF, loadF(sim.z), sim.lockF);
   $('h-rear').innerHTML = used(sim.TR, loadR(sim.z), sim.lockR);
   const lock = $('lock');
-  lock.hidden = !(sim.playing && (sim.lockF || sim.lockR));
-  if (!lock.hidden) lock.textContent = t(sim.lockR ? 'warn.rear' : 'warn.front');
-
-  // gauge: braking demand from 0 to mu (the best any balance could do); the mark is the first lock
-  const pct = v => `${Math.min(100, 100 * v / p.mu)}%`;
-  $('g-top').textContent = `μ ${fmt(p.mu, 2)} g`;
-  $('g-fill').style.height = pct(sim.zd);
-  $('g-mark').style.bottom = pct(firstLock().z);
-  $('g-val').innerHTML = `${fmt(sim.zd, 2)}<small>g</small>`;
-}
-
-// ---------------------------------------------------------------- emergency stop
-$('play').addEventListener('click', () => {
-  if (sim.playing) return;
-  Object.assign(sim, { playing: true, phase: 'coast', tp: 0, v: V0, rate: firstLock().z / RAMP_TIME, zd: 0, z: 0, TF: 0, TR: 0, lockF: false, lockR: false });
-  $('play').disabled = true;
-  $('controls').disabled = true;
-  $('play').innerHTML = t('lab.playing');
-});
-
-function step(dt) {
-  if (!sim.playing) return;
-  sim.tp += dt;
-  if (sim.phase === 'coast' && sim.tp > 0.7) { sim.phase = 'brake'; sim.tp = 0; }
-  if (sim.phase === 'brake') {
-    // the driver presses harder until an axle locks, then holds the pedal
-    if (!sim.lockF && !sim.lockR) sim.zd += sim.rate * dt;
-    const z = forces(sim.zd).z;
-    if (!sim.lockF && p.beta * sim.zd > p.mu * loadF(z)) sim.lockF = true;
-    if (!sim.lockR && (1 - p.beta) * sim.zd > p.mu * loadR(z)) {
-      sim.lockR = true;
-      sim.yawd = (Math.random() < 0.5 ? -1 : 1) * 0.2; // a slight disturbance (steering, camber) starts the spin
-    }
-    Object.assign(sim, forces(sim.zd));
-    sim.v = Math.max(0, sim.v - sim.z * G * dt);
-    if (sim.v === 0 || sim.tp > MAX_BRAKE_TIME) {
-      Object.assign(sim, { phase: 'stopped', tp: 0, v: 0, z: 0, TF: 0, TR: 0 });
-    }
-  }
-  if (sim.phase === 'stopped' && sim.tp > 2.5) {
-    sim.playing = false;
-    $('play').disabled = false;
-    $('controls').disabled = false;
-    $('play').innerHTML = t('lab.play');
-    refresh();
-    return;
-  }
-  sim.travel += sim.v * dt;
+  lock.hidden = !(sim.lockF || sim.lockR);
+  if (!lock.hidden) lock.textContent = t(sim.lockF && sim.lockR ? 'warn.both' : sim.lockR ? 'warn.rear' : 'warn.front');
 }
 
 // ---------------------------------------------------------------- 3D
@@ -280,6 +232,7 @@ stage.ready.then(geom => {
     a.shaft.position.y = 0; a.shaft.scale.y = Math.max(1e-4, len - hl); a.shaft.visible = len - hl > 2e-3;
     a.head.position.y = len - hl; a.head.scale.y = Math.max(1e-4, hl / HEAD); a.head.visible = len > 2e-3;
     a.lbl.position.y = len;
+    a.lbl.visible = a.head.visible;
     a.lbl.element.textContent = text;
   }
   // per axle: grey = grip available (mu * load), red = braking force, just above it
@@ -296,42 +249,20 @@ stage.ready.then(geom => {
 
   const Lm = geom.xFront - geom.xRear;
   stage.onFrame(dt => {
+    // pitch: spring-damper towards the steady-state angle (the car bounces when the slider moves)
     const n = Math.ceil(dt / 0.008), h = dt / n;
     for (let i = 0; i < n; i++) {
-      step(h);
-      // pitch: spring-damper towards the steady-state angle
       sim.thd += (PITCH_W * PITCH_W * (-PITCH_PER_G * sim.z - sim.th) - 2 * PITCH_Z * PITCH_W * sim.thd) * h;
       sim.th += sim.thd * h;
-      // yaw: with the rear locked the car is an arrow flying feathers first, an inverted pendulum
-      if (sim.lockR && sim.v > 0) sim.yawd += (10 * (sim.v / V_REF) * Math.sin(sim.yaw) - 1.5 * sim.yawd) * h;
-      else sim.yawd *= Math.exp(-6 * h);
-      sim.yaw += sim.yawd * h;
-      if (!sim.playing) sim.yaw *= Math.exp(-3 * h); // back to straight between runs
-      // a locked axle stops turning
-      if (!sim.lockF) sim.spinF += sim.v / geom.radius * h;
-      if (!sim.lockR) sim.spinR += sim.v / geom.radius * h;
     }
-    if (sim.playing) drawChart();
-
     const lf = loadF(sim.z), lr = loadR(sim.z), lockWord = ` · ${t('hud.locked')}`;
     setArrow(front.limit, len(p.mu * lf), `μP ${kN(p.mu * lf)}`);
     setArrow(rear.limit, len(p.mu * lr), `μP ${kN(p.mu * lr)}`);
     setArrow(front.force, len(sim.TF), kN(sim.TF) + (sim.lockF ? lockWord : ''));
     setArrow(rear.force, len(sim.TR), kN(sim.TR) + (sim.lockR ? lockWord : ''));
-    // the arrows are drawn in the car's frame: hide them once the car turns sideways
-    const straight = Math.abs(Math.sin(sim.yaw)) < 0.25 && Math.cos(sim.yaw) > 0;
-    for (const a of [front.limit, front.force, rear.limit, rear.force]) {
-      a.g.visible = straight;
-      a.lbl.visible = straight && a.head.visible;
-    }
-
     stage.setPitch(sim.th, geom.xRear + p.f * Lm, 0.35);
-    stage.car.rotation.y = sim.yaw;
-    stage.spinWheels(sim.spinF, sim.spinR);
-    stage.setTravel(sim.travel);
-    hud();
   });
 });
 
-onLang(() => { refresh(); if (sim.playing) $('play').innerHTML = t('lab.playing'); });
+onLang(refresh);
 initPage({ chapter: 'brake-balance' });

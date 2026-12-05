@@ -116,7 +116,10 @@ export function createCarStage(el, { model = 'alpine_a110' } = {}) {
     bodyRoot.position.set(-px, -py, 0);
     pivot.rotation.z = theta;
   }
-  function spinWheels(angle) { for (const w of wheels) w.rotation.z = -angle; }
+  // wheel rotation angle; give a second angle to turn the rear axle on its own (a locked axle stays still)
+  function spinWheels(front, rear = front) {
+    for (const w of wheels) w.rotation.z = -(w.name.includes('_f') ? front : rear);
+  }
   function setTravel(d) { grid.offset.x = (d / TILE) % 1; }
 
   // render loop, only while the stage is on screen

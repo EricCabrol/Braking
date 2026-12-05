@@ -1,0 +1,18 @@
+/* Brake balance: what only this chapter draws. Shared lab and chart styles are in assets/css/lab.css. */
+
+/* HUD: an axle that has locked */
+.stage .hud .value .locked { color: var(--primary); font-size: 0.6em; letter-spacing: 1px; text-transform: uppercase; }
+
+/* ---------- ideal braking diagram ---------- */
+.chart .ideal-zone { fill: rgba(255, 255, 255, 0.04); }
+.chart .iso line { stroke: #3a3a3a; }
+.chart .iso text { fill: #6a6a6a; font-size: 10px; font-variant-numeric: tabular-nums; }
+.chart .ideal { stroke: #e8e8e8; stroke-width: 3; fill: none; }
+.chart .limit { stroke: #9a9a9a; stroke-width: 1.5; stroke-dasharray: 6 4; fill: none; }
+.chart .limit-label { fill: #9a9a9a; font-size: 11px; font-weight: 600; }
+.chart .installed { stroke: var(--primary); stroke-width: 3; }
+.chart .star { fill: #181818; stroke: #fff; stroke-width: 2; }
+.chart .star-label { fill: #fff; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.chart .op { fill: var(--primary); stroke: #fff; stroke-width: 2; }
+.chart .op-label { fill: var(--primary); font-size: 12px; font-weight: 700; }
+.chart .zone-label.unstable { fill: var(--primary); }

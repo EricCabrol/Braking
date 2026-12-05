@@ -26,7 +26,7 @@
       "path": "chapters/brake-balance/",
       "title": { "fr": "Répartition et équi-adhérence", "en": "Brake balance and ideal distribution" },
       "summary": { "fr": "Paraboles d’équi-adhérence, quel essieu bloque en premier.", "en": "Ideal braking parabola, which axle locks first." },
-      "minutes": 20, "tags": ["road", "track"], "prerequisites": ["grip", "weight-transfer"], "status": "soon"
+      "minutes": 20, "tags": ["road", "track"], "prerequisites": ["grip", "weight-transfer"], "status": "ready"
     },
     {
       "id": "architecture",

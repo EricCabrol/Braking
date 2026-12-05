@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Répartition et équi-adhérence</title>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/lab.css">
+<link rel="stylesheet" href="chapter.css">
+<script type="importmap">
+{ "imports": { "three": "../../vendor/three/three.module.js", "three/addons/": "../../vendor/three/jsm/" } }
+</script>
+<script src="../../assets/js/mathjax-config.js"></script>
+<script src="../../vendor/mathjax/tex-svg.js" defer></script>
+</head>
+<body>
+<header id="site-header"></header>
+
+<main>
+  <!-- ============ hero ============ -->
+  <section class="hero chapter-hero">
+    <div class="wrap">
+      <span class="label red"><span data-ui="chapter"></span> <span data-chapter-number></span> · <span data-i18n="kicker"></span></span>
+      <h1 class="display-xl" data-i18n="title"></h1>
+      <p class="lead" data-i18n="lead"></p>
+      <div id="prereq"></div>
+    </div>
+  </section>
+
+  <!-- ============ lab: 3D + controls ============ -->
+  <section class="lab">
+    <div class="lab-grid">
+      <div class="stage" id="stage">
+        <span class="badge red lift" id="lock" hidden></span>
+        <div class="views">
+          <button class="chip" type="button" data-view="quarter" aria-pressed="true" data-i18n="view.quarter"></button>
+          <button class="chip" type="button" data-view="side" aria-pressed="false" data-i18n="view.side"></button>
+        </div>
+        <div class="hud specs">
+          <div class="spec"><div class="value" id="h-speed">0</div><span class="label" data-i18n="hud.speed"></span></div>
+          <div class="spec"><div class="value" id="h-decel">0</div><span class="label" data-i18n="hud.decel"></span></div>
+          <div class="spec"><div class="value" id="h-front">0</div><span class="label" data-i18n="hud.front"></span></div>
+          <div class="spec"><div class="value" id="h-rear">0</div><span class="label" data-i18n="hud.rear"></span></div>
+        </div>
+      </div>
+
+      <aside class="panel">
+        <span class="label" data-i18n="lab.kicker"></span>
+        <h2 class="display-md" data-i18n="lab.title"></h2>
+        <p class="caption" data-i18n="lab.how"></p>
+        <button class="btn play" id="play" type="button" data-i18n="lab.play"></button>
+
+        <fieldset id="controls">
+          <span class="label sub" data-i18n="lab.surface"></span>
+          <div class="presets" id="surfaces"></div>
+          <span class="label sub" data-i18n="lab.presets"></span>
+          <div class="presets" id="presets"></div>
+          <div id="fields"></div>
+        </fieldset>
+
+        <div class="outs">
+          <div><span class="label" data-i18n="out.first"></span><b id="o-first"></b></div>
+          <div><span class="label" data-i18n="out.zlock"></span><b id="o-zlock"></b></div>
+          <div><span class="label" data-i18n="out.used"></span><b id="o-used"></b></div>
+          <div><span class="label" data-i18n="out.zstar"></span><b id="o-zstar"></b></div>
+        </div>
+      </aside>
+    </div>
+    <div class="wrap stage-notes">
+      <p class="caption" data-i18n="legend"></p>
+      <p class="caption" data-i18n="credit"></p>
+    </div>
+  </section>
+
+  <!-- ============ ideal braking diagram ============ -->
+  <section class="band">
+    <div class="wrap cols-2">
+      <div>
+        <span class="label" data-i18n="chart.kicker"></span>
+        <h2 class="display-lg" data-i18n="chart.title"></h2>
+        <div data-i18n="chart.text"></div>
+      </div>
+      <figure class="chart">
+        <svg id="chart" viewBox="0 0 560 330" role="img"></svg>
+        <figcaption class="chart-legend caption">
+          <span><i class="ln white"></i><span data-i18n="chart.ideal"></span></span>
+          <span><i class="ln red"></i><span data-i18n="chart.installed"></span></span>
+          <span><i class="ln dash"></i><span data-i18n="chart.limits"></span></span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ model ============ -->
+  <section class="band">
+    <div class="wrap">
+      <span class="label" data-i18n="model.kicker"></span>
+      <h2 class="display-lg" data-i18n="model.title"></h2>
+      <div class="cols-2">
+        <div>
+          <div data-i18n="model.intro"></div>
+          <div class="eq" data-i18n="model.limits"></div>
+          <div class="eq" data-i18n="model.ideal"></div>
+        </div>
+        <div>
+          <div class="eq" data-i18n="model.installed"></div>
+          <div class="eq" data-i18n="model.zmax"></div>
+          <div data-i18n="model.hyp"></div>
+        </div>
+      </div>
+      <div class="cols-2">
+        <div class="note"><span class="label red" data-i18n="note.why.label"></span><div data-i18n="note.why"></div></div>
+        <div class="note"><span class="label red" data-i18n="note.load.label"></span><div data-i18n="note.load"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ track ============ -->
+  <section class="livery">
+    <div class="wrap">
+      <span class="label" data-i18n="track.kicker"></span>
+      <h2 class="display-lg" data-i18n="track.title"></h2>
+      <div class="cols-2 track-text" data-i18n="track.text"></div>
+    </div>
+  </section>
+
+  <!-- ============ takeaways ============ -->
+  <section class="light band">
+    <div class="wrap">
+      <span class="label" data-i18n="takeaways.kicker"></span>
+      <h2 class="display-lg" data-i18n="takeaways.title"></h2>
+      <ol class="takeaways">
+        <li><div data-i18n="takeaways.1"></div></li>
+        <li><div data-i18n="takeaways.2"></div></li>
+        <li><div data-i18n="takeaways.3"></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <nav id="chapter-nav"></nav>
+</main>
+
+<footer id="site-footer"></footer>
+<script type="module" src="chapter.js"></script>
+</body>
+</html>

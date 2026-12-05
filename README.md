@@ -17,6 +17,7 @@ puis ouvrir http://localhost:8123.
     course.json                              liste et ordre des chapitres, prérequis, statut
     assets/css/tokens.css                    design system "Ferrari-inspired (Eric)" en variables CSS
     assets/css/site.css                      composants partagés
+    assets/css/lab.css                       laboratoire 3D (scène, HUD, panneau) et graphiques, commun aux chapitres
     assets/js/shell.js                       langue, en-tête, prérequis, précédent/suivant, progression
     assets/js/car-stage.js                   scène 3D réutilisable (voiture, sol, caméras)
     assets/models/                           modèles glTF + CREDITS.md (licences)
@@ -26,7 +27,8 @@ puis ouvrir http://localhost:8123.
 
 ## Ajouter un chapitre
 
-1. Créer `chapters/<id>/` sur le modèle de `chapters/weight-transfer/`.
+1. Créer `chapters/<id>/` sur le modèle de `chapters/weight-transfer/` ou `chapters/brake-balance/`
+   (lier `lab.css` avant le `chapter.css` du chapitre).
 2. Mettre le texte dans `text.fr.json` / `text.en.json` (HTML et TeX `$...$`, `$$...$$` acceptés),
    et marquer les éléments de la page avec `data-i18n="clé"`.
 3. Passer le chapitre en `"status": "ready"` dans `course.json`.

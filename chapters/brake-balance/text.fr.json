@@ -44,7 +44,7 @@
 
   "chart.kicker": "Le diagramme",
   "chart.title": "La parabole d’équi-adhérence.",
-  "chart.text": "<p>Chaque point du plan est un partage de l’effort de freinage : l’avant en abscisse, l’arrière en ordonnée, tous deux rapportés au poids. Les droites grises à 45° sont les <strong>iso-décélérations</strong> : le long de chacune, la somme des deux efforts reste la même.</p><p>La <strong>parabole</strong> blanche réunit les partages idéaux, ceux où les deux essieux atteignent leur limite d’adhérence en même temps. Elle se courbe parce que le report de charge grandit avec la décélération : plus on freine fort, plus l’avant doit prendre une grande part.</p><p>Les freins, eux, imposent une <strong>répartition fixe</strong> : la droite rouge. Elle ne croise la parabole qu’en un point, à la décélération critique $z^*$. En dessous, l’avant bloque en premier ; au-dessus, c’est l’arrière. Les pointillés montrent la limite de chaque essieu sur le revêtement choisi : le point rouge s’arrête sur la première qu’il touche.</p>",
+  "chart.text": "<p>Chaque point du plan est un partage de l’effort de freinage : l’avant en abscisse, l’arrière en ordonnée, tous deux rapportés au poids. Les droites grises à 45° sont les <strong>iso-décélérations</strong> : le long de chacune, la somme des deux efforts reste la même.</p><p>La <strong>parabole</strong> blanche réunit les partages idéaux, ceux où les deux essieux atteignent leur limite d’adhérence en même temps. Elle se courbe parce que le report de charge grandit avec la décélération : plus on freine fort, plus l’avant doit prendre une grande part.</p><p>Les freins, eux, imposent une <strong>répartition fixe</strong> : la droite rouge. Elle ne croise la parabole qu’en un point, à la décélération critique $z^*$. En dessous, l’avant bloque en premier ; au-dessus, c’est l’arrière. Les pointillés montrent la limite de chaque essieu sur le revêtement choisi : le premier essieu bloque quand le point rouge en touche une.</p><p>Quand un essieu bloque, ses roues glissent et n’adhèrent plus qu’à environ 0,8 μ. Le point rouge quitte alors la droite de répartition et saute sur la limite de glissement de cet essieu, en pointillés rouges : l’effort de freinage et la décélération chutent d’un coup.</p>",
   "chart.axisX": "Freinage avant / poids",
   "chart.axisY": "Freinage arrière / poids",
   "chart.ideal": "Parabole d’équi-adhérence",
@@ -54,6 +54,8 @@
   "chart.unstable": "AR bloque d’abord · instable",
   "chart.limF": "limite AV",
   "chart.limR": "limite AR",
+  "chart.slideF": "glissement AV · 0,8 μ",
+  "chart.slideR": "glissement AR · 0,8 μ",
   "chart.lock": "1er blocage",
 
   "model.kicker": "Le modèle",

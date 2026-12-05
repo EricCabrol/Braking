@@ -159,16 +159,32 @@ function drawChart() {
   s += `<text class="zone-label unstable" x="${X(0.05)}" y="${Y(YMAX - 0.05)}">${t('chart.unstable')}</text>`;
   s += `<polyline class="ideal" points="${par.map(q => pt(...q)).join(' ')}"/>`;
 
-  // grip limits of each axle on this surface (iso-adhesion lines); they cross on the parabola at z = mu
+  // grip limits of each axle for a grip m (iso-adhesion lines); for any m they cross on the parabola at z = m
+  const tfOf = (m, tr) => (m * f + m * c * tr) / (1 - m * c);   // front limit: T_F = m * front load
+  const trOf = (m, tf) => (m * (1 - f) - m * c * tf) / (1 + m * c); // rear limit: T_R = m * rear load
   if (1 - mu * c > 0) {
-    const tfOf = tr => (mu * f + mu * c * tr) / (1 - mu * c);
-    s += `<line class="limit" x1="${X(tfOf(0))}" y1="${Y(0)}" x2="${X(tfOf(YMAX))}" y2="${Y(YMAX)}"/>`;
-    const lx = Math.min(tfOf(YMAX * 0.82), XMAX - 0.02);
+    s += `<line class="limit" x1="${X(tfOf(mu, 0))}" y1="${Y(0)}" x2="${X(tfOf(mu, YMAX))}" y2="${Y(YMAX)}"/>`;
+    const lx = Math.min(tfOf(mu, YMAX * 0.82), XMAX - 0.02);
     s += `<text class="limit-label" x="${X(lx) + 6}" y="${Y(YMAX * 0.82)}">${t('chart.limF')}</text>`;
   }
-  const trOf = tf => (mu * (1 - f) - mu * c * tf) / (1 + mu * c);
-  s += `<line class="limit" x1="${X(0)}" y1="${Y(trOf(0))}" x2="${X(XMAX)}" y2="${Y(trOf(XMAX))}"/>`;
-  s += `<text class="limit-label" x="${X(0.02)}" y="${Y(trOf(0.02)) - 6}">${t('chart.limR')}</text>`;
+  s += `<line class="limit" x1="${X(0)}" y1="${Y(trOf(mu, 0))}" x2="${X(XMAX)}" y2="${Y(trOf(mu, XMAX))}"/>`;
+  s += `<text class="limit-label" x="${X(0.02)}" y="${Y(trOf(mu, 0.02)) - 6}">${t('chart.limR')}</text>`;
+
+  // a locked axle slides at LOCKED * mu: the operating point moves onto that lower limit
+  const ms = LOCKED * mu;
+  if (sim.lockF) {
+    const [x0, y0, x1, y1] = [X(tfOf(ms, 0)), Y(0), X(tfOf(ms, YMAX)), Y(YMAX)];
+    s += `<line class="slide" x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}"/>`;
+    // the front limits are steep: write the label along the line, on its left, high enough to clear
+    // the rear-axle labels that crowd near the origin on low-grip surfaces
+    const ang = Math.atan2(y1 - y0, x1 - x0) * 180 / Math.PI, lr = YMAX * 0.6;
+    s += `<text class="slide-label" transform="translate(${X(tfOf(ms, lr)) - 6} ${Y(lr)}) rotate(${ang})" text-anchor="middle">${t('chart.slideF')}</text>`;
+  }
+  if (sim.lockR) {
+    s += `<line class="slide" x1="${X(0)}" y1="${Y(trOf(ms, 0))}" x2="${X(XMAX)}" y2="${Y(trOf(ms, XMAX))}"/>`;
+    // placed once drawn, by placeRearSlide(): the first spot along the line that clears the other labels
+    s += `<text class="slide-label rear">${t('chart.slideR')}</text>`;
+  }
 
   // installed balance: a straight line through the origin
   s += `<line class="installed" x1="${X(0)}" y1="${Y(0)}" x2="${X(3 * b)}" y2="${Y(3 * (1 - b))}"/>`;
@@ -188,6 +204,24 @@ function drawChart() {
     s += `<circle class="op" cx="${X(Math.min(sim.TF, XMAX))}" cy="${Y(Math.min(sim.TR, YMAX))}" r="7"/>`;
   }
   $('chart').innerHTML = s;
+  if (sim.lockR) placeRearSlide(LOCKED * mu);
+}
+
+// rear sliding label: no single spot is free for every surface, vehicle and balance, so try a few along
+// the line (front force, above or below the line, anchor) and keep the first that overlaps no other label
+function placeRearSlide(ms) {
+  const el = $('chart').querySelector('.slide-label.rear'), c = chi();
+  const trOf = tf => Math.max(0, (ms * (1 - p.f) - ms * c * tf) / (1 + ms * c));
+  const spots = [[XMAX - 0.02, -6, 'end'], [0.75, -6, 'middle'], [0.5, -6, 'middle'], [0.3, 14, 'start'], [0.02, 14, 'start']];
+  const others = [...$('chart').querySelectorAll('text:not(.rear)')]
+    .filter(e => !e.closest('.iso, .axis')).map(e => e.getBoundingClientRect());
+  const free = b => others.every(o => b.left >= o.right || o.left >= b.right || b.top >= o.bottom || o.top >= b.bottom);
+  for (const [tf, dy, anchor] of spots) {
+    el.setAttribute('x', X(tf));
+    el.setAttribute('y', Y(trOf(tf)) + dy);
+    el.setAttribute('text-anchor', anchor);
+    if (free(el.getBoundingClientRect())) return;
+  }
 }
 
 // ---------------------------------------------------------------- HUD

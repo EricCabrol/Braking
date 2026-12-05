@@ -44,7 +44,7 @@
 
   "chart.kicker": "The diagram",
   "chart.title": "The ideal braking parabola.",
-  "chart.text": "<p>Each point of the plane is a split of the braking effort: front on the horizontal axis, rear on the vertical one, both as a share of the weight. The grey 45° lines are <strong>iso-deceleration</strong> lines: along each one, the sum of the two forces stays the same.</p><p>The white <strong>parabola</strong> gathers the ideal splits, those where both axles reach their grip limit at the same time. It bends because load transfer grows with deceleration: the harder you brake, the larger the front’s share must be.</p><p>The brakes, however, impose a <strong>fixed split</strong>: the red line. It crosses the parabola at a single point, the critical deceleration $z^*$. Below it, the front locks first; above it, the rear does. The dashed lines show each axle’s limit on the chosen surface: the red dot stops on the first one it reaches.</p>",
+  "chart.text": "<p>Each point of the plane is a split of the braking effort: front on the horizontal axis, rear on the vertical one, both as a share of the weight. The grey 45° lines are <strong>iso-deceleration</strong> lines: along each one, the sum of the two forces stays the same.</p><p>The white <strong>parabola</strong> gathers the ideal splits, those where both axles reach their grip limit at the same time. It bends because load transfer grows with deceleration: the harder you brake, the larger the front’s share must be.</p><p>The brakes, however, impose a <strong>fixed split</strong>: the red line. It crosses the parabola at a single point, the critical deceleration $z^*$. Below it, the front locks first; above it, the rear does. The dashed lines show each axle’s limit on the chosen surface: the first axle locks when the red dot reaches one of them.</p><p>When an axle locks, its wheels slide and only grip at about 0.8 μ. The red dot then leaves the balance line and jumps onto that axle’s sliding limit, the red dotted line: the braking force and the deceleration drop at once.</p>",
   "chart.axisX": "Front braking / weight",
   "chart.axisY": "Rear braking / weight",
   "chart.ideal": "Ideal braking parabola",
@@ -54,6 +54,8 @@
   "chart.unstable": "Rear locks first · unstable",
   "chart.limF": "front limit",
   "chart.limR": "rear limit",
+  "chart.slideF": "front sliding · 0.8 μ",
+  "chart.slideR": "rear sliding · 0.8 μ",
   "chart.lock": "first lock",
 
   "model.kicker": "The model",

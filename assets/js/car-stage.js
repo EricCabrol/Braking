@@ -67,7 +67,8 @@ export function createCarStage(el, { model = 'alpine_a110' } = {}) {
   floor.receiveShadow = true;
   scene.add(floor);
 
-  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+  const FOV = 32;
+  const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 100);
   const controls = new OrbitControls(camera, renderer.domElement);
   Object.assign(controls, {
     enableDamping: true, enablePan: false, minDistance: 3.5, maxDistance: 14,
@@ -149,6 +150,10 @@ export function createCarStage(el, { model = 'alpine_a110' } = {}) {
     renderer.setSize(w, h);
     labels.setSize(w, h);
     camera.aspect = w / h;
+    // narrower than 6:5 (three-column lab, phone): widen the vertical field so the car's length still fits
+    const ASPECT = 1.2, tanHalf = Math.tan(THREE.MathUtils.degToRad(FOV / 2));
+    camera.fov = camera.aspect >= ASPECT ? FOV
+      : Math.min(70, 2 * THREE.MathUtils.radToDeg(Math.atan(tanHalf * ASPECT / camera.aspect)));
     camera.updateProjectionMatrix();
   }).observe(el);
 

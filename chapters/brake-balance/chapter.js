@@ -4,11 +4,12 @@ import { initPage, t, fmt, onLang } from '../../assets/js/shell.js';
 import { createCarStage } from '../../assets/js/car-stage.js';
 
 const G = 9.81;
-const V0 = 100 / 3.6;                 // emergency stop from 100 km/h
+const V0 = 130 / 3.6;                 // braking from 130 km/h: speed is left for the spin after the slow ramp
+const V_REF = 100 / 3.6;              // speed at which the yaw instability has its reference strength
 const N_PER_M = 12000;                // arrow scale: 12 kN per metre
-const PEDAL_RATE = 1.5;               // g/s: how fast the driver builds up the braking demand
+const RAMP_TIME = 3.5;                // s: the driver squeezes the pedal slowly, the first lock comes after this
 const LOCKED = 0.8;                   // a locked wheel slides with about 80 % of the peak grip
-const MAX_BRAKE_TIME = 7;             // s: on ice a full stop would last half a minute
+const MAX_BRAKE_TIME = 9;             // s: on ice a full stop would last half a minute
 const PITCH_SHOW = 1.5;               // display magnification of the pitch (legend says so)
 const PITCH_PER_G = 1.5 * PITCH_SHOW * Math.PI / 180;
 const PITCH_W = 2 * Math.PI * 1.6, PITCH_Z = 0.35;
@@ -30,7 +31,7 @@ const FIELDS = [
 
 const p = { ...PRESETS.alpine, mu: SURFACES.dry };
 const sim = {
-  playing: false, phase: '', tp: 0, v: 0, zd: 0, z: 0, TF: 0, TR: 0, lockF: false, lockR: false,
+  playing: false, phase: '', tp: 0, v: 0, rate: 0, zd: 0, z: 0, TF: 0, TR: 0, lockF: false, lockR: false,
   travel: 0, spinF: 0, spinR: 0, th: 0, thd: 0, yaw: 0, yawd: 0,
 };
 const $ = id => document.getElementById(id);
@@ -202,12 +203,19 @@ function hud() {
   const lock = $('lock');
   lock.hidden = !(sim.playing && (sim.lockF || sim.lockR));
   if (!lock.hidden) lock.textContent = t(sim.lockR ? 'warn.rear' : 'warn.front');
+
+  // gauge: braking demand from 0 to mu (the best any balance could do); the mark is the first lock
+  const pct = v => `${Math.min(100, 100 * v / p.mu)}%`;
+  $('g-top').textContent = `μ ${fmt(p.mu, 2)} g`;
+  $('g-fill').style.height = pct(sim.zd);
+  $('g-mark').style.bottom = pct(firstLock().z);
+  $('g-val').innerHTML = `${fmt(sim.zd, 2)}<small>g</small>`;
 }
 
 // ---------------------------------------------------------------- emergency stop
 $('play').addEventListener('click', () => {
   if (sim.playing) return;
-  Object.assign(sim, { playing: true, phase: 'coast', tp: 0, v: V0, zd: 0, z: 0, TF: 0, TR: 0, lockF: false, lockR: false });
+  Object.assign(sim, { playing: true, phase: 'coast', tp: 0, v: V0, rate: firstLock().z / RAMP_TIME, zd: 0, z: 0, TF: 0, TR: 0, lockF: false, lockR: false });
   $('play').disabled = true;
   $('controls').disabled = true;
   $('play').innerHTML = t('lab.playing');
@@ -219,12 +227,12 @@ function step(dt) {
   if (sim.phase === 'coast' && sim.tp > 0.7) { sim.phase = 'brake'; sim.tp = 0; }
   if (sim.phase === 'brake') {
     // the driver presses harder until an axle locks, then holds the pedal
-    if (!sim.lockF && !sim.lockR) sim.zd += PEDAL_RATE * dt;
+    if (!sim.lockF && !sim.lockR) sim.zd += sim.rate * dt;
     const z = forces(sim.zd).z;
     if (!sim.lockF && p.beta * sim.zd > p.mu * loadF(z)) sim.lockF = true;
     if (!sim.lockR && (1 - p.beta) * sim.zd > p.mu * loadR(z)) {
       sim.lockR = true;
-      sim.yawd = (Math.random() < 0.5 ? -1 : 1) * 0.05; // the slightest disturbance starts the spin
+      sim.yawd = (Math.random() < 0.5 ? -1 : 1) * 0.2; // a slight disturbance (steering, camber) starts the spin
     }
     Object.assign(sim, forces(sim.zd));
     sim.v = Math.max(0, sim.v - sim.z * G * dt);
@@ -295,7 +303,7 @@ stage.ready.then(geom => {
       sim.thd += (PITCH_W * PITCH_W * (-PITCH_PER_G * sim.z - sim.th) - 2 * PITCH_Z * PITCH_W * sim.thd) * h;
       sim.th += sim.thd * h;
       // yaw: with the rear locked the car is an arrow flying feathers first, an inverted pendulum
-      if (sim.lockR && sim.v > 0) sim.yawd += (10 * (sim.v / V0) * Math.sin(sim.yaw) - 1.5 * sim.yawd) * h;
+      if (sim.lockR && sim.v > 0) sim.yawd += (10 * (sim.v / V_REF) * Math.sin(sim.yaw) - 1.5 * sim.yawd) * h;
       else sim.yawd *= Math.exp(-6 * h);
       sim.yaw += sim.yawd * h;
       if (!sim.playing) sim.yaw *= Math.exp(-3 * h); // back to straight between runs

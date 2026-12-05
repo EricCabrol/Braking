@@ -29,21 +29,7 @@
 
   <!-- ============ lab: 3D + controls ============ -->
   <section class="lab">
-    <div class="lab-grid">
-      <div class="stage" id="stage">
-        <span class="badge red lift" id="lock" hidden></span>
-        <div class="views">
-          <button class="chip" type="button" data-view="quarter" aria-pressed="true" data-i18n="view.quarter"></button>
-          <button class="chip" type="button" data-view="side" aria-pressed="false" data-i18n="view.side"></button>
-        </div>
-        <div class="hud specs">
-          <div class="spec"><div class="value" id="h-speed">0</div><span class="label" data-i18n="hud.speed"></span></div>
-          <div class="spec"><div class="value" id="h-decel">0</div><span class="label" data-i18n="hud.decel"></span></div>
-          <div class="spec"><div class="value" id="h-front">0</div><span class="label" data-i18n="hud.front"></span></div>
-          <div class="spec"><div class="value" id="h-rear">0</div><span class="label" data-i18n="hud.rear"></span></div>
-        </div>
-      </div>
-
+    <div class="lab-grid three">
       <aside class="panel">
         <span class="label" data-i18n="lab.kicker"></span>
         <h2 class="display-md" data-i18n="lab.title"></h2>
@@ -65,6 +51,39 @@
           <div><span class="label" data-i18n="out.zstar"></span><b id="o-zstar"></b></div>
         </div>
       </aside>
+
+      <div class="stage" id="stage">
+        <span class="badge red lift" id="lock" hidden></span>
+        <div class="views">
+          <button class="chip" type="button" data-view="quarter" aria-pressed="true" data-i18n="view.quarter"></button>
+          <button class="chip" type="button" data-view="side" aria-pressed="false" data-i18n="view.side"></button>
+        </div>
+        <!-- braking demand: rises with the pedal, the first wheel locks at the mark -->
+        <div class="gauge" aria-hidden="true">
+          <span class="gauge-top" id="g-top"></span>
+          <div class="gauge-bar">
+            <div class="gauge-fill" id="g-fill"></div>
+            <div class="gauge-mark" id="g-mark"><span data-i18n="gauge.lock"></span></div>
+          </div>
+          <b class="gauge-val" id="g-val"></b>
+          <span class="label" data-i18n="gauge.title"></span>
+        </div>
+        <div class="hud specs">
+          <div class="spec"><div class="value" id="h-speed">0</div><span class="label" data-i18n="hud.speed"></span></div>
+          <div class="spec"><div class="value" id="h-decel">0</div><span class="label" data-i18n="hud.decel"></span></div>
+          <div class="spec"><div class="value" id="h-front">0</div><span class="label" data-i18n="hud.front"></span></div>
+          <div class="spec"><div class="value" id="h-rear">0</div><span class="label" data-i18n="hud.rear"></span></div>
+        </div>
+      </div>
+
+      <figure class="chart lab-chart">
+        <svg id="chart" viewBox="0 0 560 330" role="img"></svg>
+        <figcaption class="chart-legend caption">
+          <span><i class="ln white"></i><span data-i18n="chart.ideal"></span></span>
+          <span><i class="ln red"></i><span data-i18n="chart.installed"></span></span>
+          <span><i class="ln dash"></i><span data-i18n="chart.limits"></span></span>
+        </figcaption>
+      </figure>
     </div>
     <div class="wrap stage-notes">
       <p class="caption" data-i18n="legend"></p>
@@ -78,16 +97,8 @@
       <div>
         <span class="label" data-i18n="chart.kicker"></span>
         <h2 class="display-lg" data-i18n="chart.title"></h2>
-        <div data-i18n="chart.text"></div>
       </div>
-      <figure class="chart">
-        <svg id="chart" viewBox="0 0 560 330" role="img"></svg>
-        <figcaption class="chart-legend caption">
-          <span><i class="ln white"></i><span data-i18n="chart.ideal"></span></span>
-          <span><i class="ln red"></i><span data-i18n="chart.installed"></span></span>
-          <span><i class="ln dash"></i><span data-i18n="chart.limits"></span></span>
-        </figcaption>
-      </figure>
+      <div data-i18n="chart.text"></div>
     </div>
   </section>
 

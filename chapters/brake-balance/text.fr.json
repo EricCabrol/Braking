@@ -6,8 +6,10 @@
 
   "lab.kicker": "Laboratoire",
   "lab.title": "Freinez jusqu’au blocage.",
-  "lab.how": "Le conducteur appuie de plus en plus fort jusqu’à ce qu’un essieu bloque, puis maintient l’effort. Changez la répartition et le revêtement, et regardez quel essieu lâche en premier.",
-  "lab.play": "Freinage d’urgence",
+  "lab.how": "Partant de 130 km/h, le conducteur appuie lentement de plus en plus fort jusqu’à ce qu’un essieu bloque, puis maintient l’effort. Changez la répartition et le revêtement, et regardez quel essieu lâche en premier.",
+  "gauge.title": "Freinage demandé",
+  "gauge.lock": "1er blocage",
+  "lab.play": "Freinage progressif",
   "lab.playing": "Freinage en cours…",
   "lab.surface": "Revêtement",
   "surface.dry": "Sec · <span class='sym'>μ</span> 1,0",
@@ -39,7 +41,7 @@
   "view.side": "Profil",
   "warn.front": "Roues AV bloquées : plus de direction",
   "warn.rear": "Roues AR bloquées : tête-à-queue",
-  "legend": "Flèches horizontales au contact de chaque essieu : <span class='sw grey'></span>adhérence disponible μP <span class='sw red'></span>effort de freinage. Quand la rouge atteint la grise, la roue bloque. Entre deux essais, la scène montre l’instant juste avant le premier blocage. Tangage amplifié ×1,5.",
+  "legend": "Jauge à droite : freinage demandé par la pédale, de 0 jusqu’à μ, le mieux que puisse faire une répartition idéale. Le premier essieu bloque au repère blanc ; l’écart avec le haut de la jauge est l’adhérence perdue. Flèches au contact de chaque essieu : <span class='sw grey'></span>adhérence disponible μP <span class='sw red'></span>effort de freinage. Entre deux essais, la scène montre l’instant juste avant le premier blocage. Tangage amplifié ×1,5.",
   "credit": "Modèle 3D : « Alpine A110 » par Mona x Supercars, <a href='http://creativecommons.org/licenses/by/4.0/' target='_blank' rel='noopener'>CC BY 4.0</a> (<a href='https://sketchfab.com/3d-models/alpine-a110-8036744fe1134c718fe0b86e9a089369' target='_blank' rel='noopener'>source</a>), roues séparées et mise à l’échelle.",
 
   "chart.kicker": "Le diagramme",

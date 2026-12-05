@@ -28,7 +28,7 @@
   "view.quarter": "3/4",
   "view.side": "Profil",
   "warn.lift": "Roue arrière délestée",
-  "legend": "Flèches verticales : charge de chaque essieu. <span class='sw grey'></span>à l’arrêt <span class='sw red'></span>pendant le freinage <span class='sw white'></span>force d’inertie Mγ au centre de gravité. Le tangage est amplifié ×2 pour la lisibilité. Le modèle 3D reste celui de l’Alpine : les réglages changent les calculs, le centre de gravité et les flèches, pas la carrosserie.",
+  "legend": "Flèches verticales : charge de chaque essieu. <span class='sw grey'></span>à l’arrêt <span class='sw red'></span>pendant le freinage <span class='sw white'></span>force d’inertie Mγ au centre de gravité. Le tangage est amplifié ×1,5 pour la lisibilité. Le modèle 3D reste celui de l’Alpine : les réglages changent les calculs, le centre de gravité et les flèches, pas la carrosserie.",
   "credit": "Modèle 3D : « Alpine A110 » par Mona x Supercars, <a href='http://creativecommons.org/licenses/by/4.0/' target='_blank' rel='noopener'>CC BY 4.0</a> (<a href='https://sketchfab.com/3d-models/alpine-a110-8036744fe1134c718fe0b86e9a089369' target='_blank' rel='noopener'>source</a>), roues séparées et mise à l’échelle.",
 
   "chart.kicker": "Lecture",

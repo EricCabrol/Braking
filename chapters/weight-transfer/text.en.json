@@ -28,7 +28,7 @@
   "view.quarter": "3/4",
   "view.side": "Side",
   "warn.lift": "Rear wheels unloaded",
-  "legend": "Vertical arrows: load on each axle. <span class='sw grey'></span>at rest <span class='sw red'></span>while braking <span class='sw white'></span>inertia force Mγ at the centre of gravity. Pitch is magnified ×2 for readability. The 3D model stays the Alpine: the settings change the numbers, the centre of gravity and the arrows, not the body.",
+  "legend": "Vertical arrows: load on each axle. <span class='sw grey'></span>at rest <span class='sw red'></span>while braking <span class='sw white'></span>inertia force Mγ at the centre of gravity. Pitch is magnified ×1.5 for readability. The 3D model stays the Alpine: the settings change the numbers, the centre of gravity and the arrows, not the body.",
   "credit": "3D model: “Alpine A110” by Mona x Supercars, <a href='http://creativecommons.org/licenses/by/4.0/' target='_blank' rel='noopener'>CC BY 4.0</a> (<a href='https://sketchfab.com/3d-models/alpine-a110-8036744fe1134c718fe0b86e9a089369' target='_blank' rel='noopener'>source</a>), wheels split off and rescaled.",
 
   "chart.kicker": "Reading the chart",

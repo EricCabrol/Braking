@@ -5,7 +5,8 @@ import { createCarStage } from '../../assets/js/car-stage.js';
 const G = 9.81;
 const V0 = 100 / 3.6;                 // emergency stop from 100 km/h
 const N_PER_M = 12000;                // arrow scale: 12 kN per metre
-const PITCH_PER_G = (1.5 * 2) * Math.PI / 180; // 1.5 deg/g, shown x2
+const PITCH_SHOW = 1.5; // display magnification of the pitch (legend says so)
+const PITCH_PER_G = 1.5 * PITCH_SHOW * Math.PI / 180; // 1.5 deg/g real
 const PITCH_W = 2 * Math.PI * 1.6, PITCH_Z = 0.35; // pitch mode: 1.6 Hz, 35 % damping
 
 const PRESETS = {

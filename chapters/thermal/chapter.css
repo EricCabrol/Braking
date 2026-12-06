@@ -1,0 +1,94 @@
+/* Thermal behaviour: what only this chapter draws. Shared lab and chart styles are in assets/css/lab.css. */
+
+/* ---------- glowing disc (2D, in the stage, above the HUD) ---------- */
+.stage .disc-view { position: absolute; left: 0; right: 0; top: 40px; bottom: 120px; width: 100%; height: calc(100% - 160px); font-family: var(--font); }
+.stage .over { position: absolute; top: var(--space-xs); right: var(--space-xs); }
+.disc-view text { paint-order: stroke; stroke: #181818; stroke-width: 4px; stroke-linejoin: round; }
+.disc-view .plain { fill: var(--body); font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+.disc-view .plain.red { fill: var(--primary); }
+.disc-view .tick { fill: var(--body); font-size: 11px; font-variant-numeric: tabular-nums; }
+.disc-view .groove { fill: none; stroke: rgba(255, 255, 255, 0.1); stroke-width: 0.8; }
+.disc-view .mark { stroke: rgba(0, 0, 0, 0.35); stroke-width: 3; }
+.disc-view .speck { fill: rgba(255, 255, 255, 0.18); }
+.disc-view .bell { fill: #5a5a5a; }
+.disc-view .bell.light { fill: #c8c8c8; }
+.disc-view .bolt { fill: #2a2a2a; }
+.disc-view .bore { fill: #181818; }
+.disc-view .caliper { fill: #3c3c3c; stroke: #6a6a6a; stroke-width: 1.5; }
+.disc-view .scale { stroke: #3a3a3a; }
+.disc-view .mark-line { stroke: #b8b8b8; stroke-width: 1; stroke-dasharray: 2 3; }
+.disc-view .mark-line.red { stroke: var(--primary); stroke-dasharray: none; stroke-width: 2; }
+.disc-view .pointer { fill: #fff; }
+
+/* ---------- temperature against time ---------- */
+.chart .th-ghost { fill: none; stroke: #4a4a4a; stroke-width: 2; stroke-linejoin: round; }
+.chart .th-line { fill: none; stroke: var(--primary); stroke-width: 2.5; stroke-linejoin: round; }
+.chart .limit { stroke: #e8e8e8; stroke-width: 1.5; stroke-dasharray: 6 4; }
+.chart .limit-label { fill: #e8e8e8; font-size: 12px; font-weight: 600; }
+.chart .now { fill: var(--primary); stroke: #fff; stroke-width: 2; }
+
+/* ---------- lab readouts under the chart: 3 x 2 ---------- */
+.lab-chart .outs.results { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: var(--space-sm); }
+.outs.results .label { min-height: 2.7em; }
+@media (min-width: 1001px) and (max-width: 1299px) {
+  .lab-grid.three .lab-chart > .outs { width: min(100%, 760px); }
+}
+
+/* ---------- the test: criteria ---------- */
+.criteria { list-style: none; padding: 0; margin: 0 0 var(--space-xs); border-top: 1px solid var(--hairline); }
+.criteria li { display: grid; grid-template-columns: 120px 1fr; gap: var(--space-xs); align-items: baseline; padding: var(--space-xs) 0; border-bottom: 1px solid var(--hairline); color: var(--body-read); }
+.criteria b { color: var(--primary); font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* ---------- where the heat goes ---------- */
+.split-fig { margin-top: var(--space-xs); }
+.split-fig svg { max-width: 560px; }
+.split-fig text { paint-order: stroke; stroke: #181818; stroke-width: 4px; stroke-linejoin: round; }
+.split-fig .plain { fill: var(--body); font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+.split-fig .eff { fill: var(--body); font-size: 11px; font-variant-numeric: tabular-nums; }
+.split-fig .pct { fill: #fff; font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.split-fig .pct.small { font-size: 18px; }
+.split-fig .m-iron { fill: #8a8a8a; }
+.split-fig .m-ccm { fill: #4a4a4a; }
+.split-fig .m-pad { fill: #5a5046; }
+.split-fig .m-plate { fill: #2e2e2e; }
+.split-fig .m-piston { fill: #c8c8c8; }
+.split-fig .m-fluid { fill: #6a2a22; }
+.split-fig .m-iface { fill: var(--primary); }
+.split-fig .flux { fill: rgba(255, 255, 255, 0.85); }
+
+.modes { margin: var(--space-sm) 0; border-top: 1px solid var(--hairline); }
+.mode { display: grid; grid-template-columns: 120px 1fr; gap: var(--space-sm); align-items: center; padding: var(--space-xs) 0; border-bottom: 1px solid var(--hairline); }
+.mode h4 { margin: 0 0 4px; color: var(--ink); font-size: 17px; font-weight: 600; }
+.mode p { margin: 0; color: var(--body-read); font-size: 14px; }
+.mode > svg { width: 120px; height: 80px; }
+.mode .hot { fill: var(--primary); }
+.mode .warm { fill: #8a3a2a; }
+.mode .cool { fill: #4a4a4a; }
+.mode .flow, .mode .air, .mode .ray { fill: none; stroke: #fff; stroke-width: 2; stroke-dasharray: 6 8; animation: flow 1.2s linear infinite; }
+.mode .air { stroke: #9ad; }
+.mode .ray { stroke: #f7a35c; }
+@keyframes flow { to { stroke-dashoffset: -28; } }
+@media (prefers-reduced-motion: reduce) { .mode .flow, .mode .air, .mode .ray { animation: none; } }
+
+.rad-bars { margin: var(--space-xxs) 0 var(--space-xxs); }
+.rad-row { display: grid; grid-template-columns: 70px 1fr 50px; gap: var(--space-xs); align-items: center; padding: 4px 0; color: var(--body-read); font-size: 14px; font-variant-numeric: tabular-nums; }
+.rad-row i { display: block; height: 10px; background: #f7a35c; }
+.rad-row b { color: var(--ink); font-weight: 600; text-align: right; }
+
+/* ---------- fade ---------- */
+.fade-fig { align-self: center; }
+.chart .mu-race { fill: none; stroke: #e8e8e8; stroke-width: 3; }
+.chart .mu-semimet { fill: none; stroke: #8a8a8a; stroke-width: 3; }
+.chart .mu-organic { fill: none; stroke: #9a9a9a; stroke-width: 2; stroke-dasharray: 6 4; }
+.chart .mark-end { stroke: var(--primary); stroke-width: 2; }
+.chart .mark-label { fill: var(--primary); font-size: 12px; font-weight: 600; paint-order: stroke; stroke: #181818; stroke-width: 4px; }
+.ln.grey { background: #8a8a8a; }
+
+/* ---------- phone: keep the HUD on one row ---------- */
+@media (max-width: 600px) {
+  .lab-grid.three .stage .hud { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xs); }
+  .lab-grid.three .stage .hud .value { font-size: 22px; }
+  .criteria li { grid-template-columns: 90px 1fr; }
+  .mode { grid-template-columns: 80px 1fr; }
+  .mode > svg { width: 80px; height: 54px; }
+}

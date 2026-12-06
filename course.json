@@ -47,7 +47,7 @@
       "path": "chapters/thermal/",
       "title": { "fr": "Thermique", "en": "Thermal behaviour" },
       "summary": { "fr": "Flux, montée en température, refroidissement, essai AMS.", "en": "Heat flux, temperature rise, cooling, the AMS test." },
-      "minutes": 20, "tags": ["road", "track"], "prerequisites": ["energy"], "status": "soon"
+      "minutes": 20, "tags": ["road", "track"], "prerequisites": ["energy"], "status": "ready"
     },
     {
       "id": "sizing",

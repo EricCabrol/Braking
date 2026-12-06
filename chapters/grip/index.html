@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le pneu et l’adhérence</title>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/lab.css">
+<link rel="stylesheet" href="chapter.css">
+<script src="../../assets/js/mathjax-config.js"></script>
+<script src="../../vendor/mathjax/tex-svg.js" defer></script>
+</head>
+<body>
+<header id="site-header"></header>
+
+<main>
+  <!-- ============ hero ============ -->
+  <section class="hero chapter-hero">
+    <div class="wrap">
+      <span class="label red"><span data-ui="chapter"></span> <span data-chapter-number></span> · <span data-i18n="kicker"></span></span>
+      <h1 class="display-xl" data-i18n="title"></h1>
+      <p class="lead" data-i18n="lead"></p>
+      <div id="prereq"></div>
+    </div>
+  </section>
+
+  <!-- ============ lab: settings | wheel and contact patch | grip curve ============ -->
+  <section class="lab">
+    <div class="lab-grid three">
+      <aside class="panel">
+        <span class="label" data-i18n="lab.kicker"></span>
+        <h2 class="display-md" data-i18n="lab.title"></h2>
+        <p class="caption" data-i18n="lab.how"></p>
+
+        <!-- slip: the white tick is the grip peak -->
+        <div class="field key">
+          <div class="top"><span class="label" data-i18n="f.slip"></span><output id="o-slip"></output></div>
+          <div class="tick-track">
+            <input type="range" class="red" id="r-slip" min="0" max="1" step="0.002" value="0.25">
+            <span class="tick" id="tick"><span data-i18n="f.peak"></span></span>
+          </div>
+        </div>
+
+        <span class="label sub" data-i18n="lab.surface"></span>
+        <div class="presets" id="surfaces"></div>
+
+        <div class="outs">
+          <div><span class="label" data-i18n="out.v"></span><b id="o-v"></b></div>
+          <div><span class="label" data-i18n="out.rw"></span><b id="o-rw" class="red"></b></div>
+          <div><span class="label" data-i18n="out.mu"></span><b id="o-mu"></b></div>
+          <div><span class="label" data-i18n="out.slide"></span><b id="o-slide"></b></div>
+        </div>
+      </aside>
+
+      <div class="stage" id="stage">
+        <span class="badge red lift" id="lock" hidden data-i18n="warn.lock"></span>
+        <svg id="wheel" class="wheel-view" viewBox="0 0 600 620" role="img"></svg>
+        <div class="hud specs">
+          <div class="spec"><div class="value red" id="h-slip">0</div><span class="label" data-i18n="hud.slip"></span></div>
+          <div class="spec"><div class="value" id="h-mu">0</div><span class="label" data-i18n="hud.mu"></span></div>
+          <div class="spec"><div class="value" id="h-force">0</div><span class="label" data-i18n="hud.force"></span></div>
+        </div>
+      </div>
+
+      <figure class="chart lab-chart">
+        <svg id="chart" viewBox="0 0 560 330" role="img"></svg>
+        <figcaption class="chart-legend caption">
+          <span><i class="ln white"></i><span data-i18n="chart.curve"></span></span>
+          <span><i class="ln dash"></i><span data-i18n="chart.others"></span></span>
+          <span><i class="sw red"></i><span data-i18n="chart.abs"></span></span>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="wrap stage-notes">
+      <p class="caption" data-i18n="legend"></p>
+    </div>
+  </section>
+
+  <!-- ============ what the lab shows ============ -->
+  <section class="band">
+    <div class="wrap cols-2">
+      <div>
+        <span class="label" data-i18n="curve.kicker"></span>
+        <h2 class="display-lg" data-i18n="curve.title"></h2>
+      </div>
+      <div data-i18n="curve.text"></div>
+    </div>
+  </section>
+
+  <!-- ============ model ============ -->
+  <section class="band">
+    <div class="wrap">
+      <span class="label" data-i18n="model.kicker"></span>
+      <h2 class="display-lg" data-i18n="model.title"></h2>
+      <div class="cols-2">
+        <div>
+          <div data-i18n="model.intro"></div>
+          <div class="eq" data-i18n="model.slip"></div>
+          <div class="eq" data-i18n="model.force"></div>
+        </div>
+        <div>
+          <div class="eq" data-i18n="model.brush"></div>
+          <div class="eq" data-i18n="model.peak"></div>
+          <div data-i18n="model.hyp"></div>
+        </div>
+      </div>
+      <div class="cols-2">
+        <div class="note"><span class="label red" data-i18n="note.unstable.label"></span><div data-i18n="note.unstable"></div></div>
+        <div class="note"><span class="label red" data-i18n="note.values.label"></span><div data-i18n="note.values"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ friction circle ============ -->
+  <section class="band">
+    <div class="wrap cols-2">
+      <div>
+        <span class="label" data-i18n="circle.kicker"></span>
+        <h2 class="display-lg" data-i18n="circle.title"></h2>
+        <div data-i18n="circle.text"></div>
+        <div class="eq" data-i18n="circle.eq"></div>
+      </div>
+      <figure class="chart circle-fig">
+        <svg id="circle" viewBox="0 0 420 420" role="img"></svg>
+        <figcaption class="outs circle-outs">
+          <div><span class="label" data-i18n="circle.brake"></span><b id="c-brake" class="red"></b></div>
+          <div><span class="label" data-i18n="circle.lat"></span><b id="c-lat"></b></div>
+          <div><span class="label" data-i18n="circle.left"></span><b id="c-left"></b></div>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ track ============ -->
+  <section class="livery">
+    <div class="wrap">
+      <span class="label" data-i18n="track.kicker"></span>
+      <h2 class="display-lg" data-i18n="track.title"></h2>
+      <div class="cols-2 track-text" data-i18n="track.text"></div>
+    </div>
+  </section>
+
+  <!-- ============ takeaways ============ -->
+  <section class="light band">
+    <div class="wrap">
+      <span class="label" data-i18n="takeaways.kicker"></span>
+      <h2 class="display-lg" data-i18n="takeaways.title"></h2>
+      <ol class="takeaways">
+        <li><div data-i18n="takeaways.1"></div></li>
+        <li><div data-i18n="takeaways.2"></div></li>
+        <li><div data-i18n="takeaways.3"></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <nav id="chapter-nav"></nav>
+</main>
+
+<footer id="site-footer"></footer>
+<script type="module" src="chapter.js"></script>
+</body>
+</html>

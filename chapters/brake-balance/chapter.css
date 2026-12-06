@@ -1,38 +1,5 @@
 /* Brake balance: what only this chapter draws. Shared lab and chart styles are in assets/css/lab.css. */
 
-/* ---------- lab in three columns: settings | 3D | diagram, to watch the car and the chart together ---------- */
-.lab-chart { display: flex; flex-direction: column; justify-content: center; padding: var(--space-sm); background: var(--canvas); min-width: 0; }
-@media (min-width: 1001px) {
-  .lab-chart { border-left: 1px solid var(--hairline); }
-}
-@media (min-width: 1300px) {
-  .lab-grid.three { grid-template-columns: 300px minmax(0, 1.25fr) minmax(0, 1fr); }
-  /* a narrower stage: the three HUD values on one row */
-  .lab-grid.three .stage .hud { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xs); }
-  .lab-grid.three .stage .hud .value { font-size: clamp(22px, 1.9vw, 34px); }
-  .lab-grid.three .stage .hud .value small { font-size: 13px; }
-}
-/* medium screens: settings and 3D side by side, the diagram underneath */
-@media (min-width: 1001px) and (max-width: 1299px) {
-  .lab-grid.three { grid-template-columns: 300px 1fr; grid-template-rows: min(80vh, 760px) auto; height: auto; }
-  .lab-chart { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--hairline); align-items: center; }
-  .lab-grid.three .lab-chart > svg, .lab-grid.three .lab-chart > figcaption { width: min(100%, 760px); }
-}
-@media (max-width: 1000px) {
-  .lab-chart { border-top: 1px solid var(--hairline); }
-}
-
-/* ---------- braking demand slider: the white tick is the first lock ---------- */
-.panel .demand { margin: var(--space-xs) 0 var(--space-md); }
-.panel .demand output { color: var(--primary); font-size: 22px; }
-.demand-track { position: relative; padding-bottom: 22px; }
-/* thumb is 14 px wide: its centre runs from 7 px to (100 % - 7 px) */
-.demand-track .tick { position: absolute; top: 5px; width: 2px; height: 14px; margin-left: -1px; background: #fff; pointer-events: none; }
-.demand-track .tick span {
-  position: absolute; top: 18px; left: 50%; transform: translateX(-50%); white-space: nowrap;
-  font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #fff;
-}
-
 /* HUD: an axle that has locked */
 .stage .hud .value .locked { color: var(--primary); font-size: 0.6em; letter-spacing: 1px; text-transform: uppercase; }
 

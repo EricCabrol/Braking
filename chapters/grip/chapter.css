@@ -1,0 +1,61 @@
+/* Tyre and grip: what only this chapter draws. Shared lab and chart styles are in assets/css/lab.css. */
+
+/* ---------- wheel and contact patch (2D, in the stage, above the HUD) ---------- */
+.stage .wheel-view { position: absolute; left: 0; right: 0; top: 40px; bottom: 120px; width: 100%; height: calc(100% - 160px); font-family: var(--font); }
+.wheel-view .ground { stroke: #4a4a4a; stroke-width: 2; }
+.wheel-view .dash { stroke: #6a6a6a; stroke-width: 3; }
+.wheel-view .tyre { fill: #222; stroke: #3c3c3c; stroke-width: 2; }
+.wheel-view .tread { stroke: #4a4a4a; stroke-width: 3; }
+.wheel-view .rim { fill: #8f8f8f; }
+.wheel-view .rim-in { fill: #2c2c2c; }
+.wheel-view .spoke { stroke: #b8b8b8; stroke-width: 9; stroke-linecap: round; }
+.wheel-view .hub { fill: #d0d0d0; }
+.wheel-view .marker { fill: var(--primary); }
+.wheel-view .zoom { fill: none; stroke: #6a6a6a; stroke-dasharray: 3 4; }
+.wheel-view .bar-v { fill: #e8e8e8; }
+.wheel-view .bar-rw { fill: var(--primary); }
+.wheel-view .bar-label { fill: var(--body-read); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.wheel-view .small { fill: var(--body); font-size: 11px; letter-spacing: 1.1px; text-transform: uppercase; font-weight: 600; }
+.wheel-view .dir { stroke: #9a9a9a; stroke-width: 2; fill: none; }
+.wheel-view .dir-head { fill: #9a9a9a; }
+/* contact patch close-up: bristles from the tyre belt to the road */
+.wheel-view .belt { stroke: #6a6a6a; stroke-width: 2; }
+.wheel-view .road { stroke: #6a6a6a; stroke-width: 2; }
+.wheel-view .bristle { stroke: #d8d8d8; stroke-width: 3; stroke-linecap: round; }
+.wheel-view .bristle.slide { stroke: var(--primary); }
+.wheel-view .env { stroke: #9a9a9a; stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; }
+.wheel-view .q-stick { fill: rgba(255, 255, 255, 0.22); }
+.wheel-view .q-slide { fill: rgba(218, 41, 28, 0.55); }
+.wheel-view .zone-stick { fill: #d8d8d8; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+.wheel-view .zone-slide { fill: var(--primary); font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+.wheel-view .bracket { stroke-width: 2; fill: none; }
+
+/* ---------- grip curve ---------- */
+.chart .curve { stroke: #e8e8e8; stroke-width: 3; fill: none; }
+.chart .curve-other { stroke: #8a8a8a; stroke-width: 1.5; stroke-dasharray: 6 4; fill: none; }
+.chart .curve-label { fill: #8a8a8a; font-size: 11px; font-weight: 600; }
+.chart .abs-zone { fill: rgba(218, 41, 28, 0.14); }
+.chart .peak-line { stroke: #fff; stroke-opacity: 0.5; stroke-dasharray: 3 4; }
+.chart .note-label { fill: #fff; font-size: 11px; font-weight: 600; }
+.chart .zone-label.unstable { fill: var(--primary); }
+.chart .op { fill: var(--primary); stroke: #fff; stroke-width: 2; }
+.chart .lock-pt { fill: #181818; stroke: #fff; stroke-width: 2; }
+.chart-legend .sw { margin-left: 0; margin-right: 8px; }
+
+/* ---------- friction circle ---------- */
+.circle-fig { max-width: 460px; justify-self: center; width: 100%; }
+.circle-fig svg { touch-action: none; cursor: grab; }
+.circle-fig svg:active { cursor: grabbing; }
+.circle-outs { grid-template-columns: repeat(3, 1fr); margin-top: var(--space-xs); }
+.chart .ring { fill: rgba(255, 255, 255, 0.04); stroke: #e8e8e8; stroke-width: 3; }
+.chart .axis-line { stroke: #3a3a3a; }
+.chart .lat-left { stroke: #e8e8e8; stroke-width: 2; stroke-dasharray: 5 4; }
+.chart .vec { stroke: var(--primary); stroke-width: 3; }
+.chart .handle { fill: var(--primary); stroke: #fff; stroke-width: 2; }
+.chart .dir-label { fill: var(--body-read); font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+
+/* ---------- phone: keep the HUD on one row, under the contact patch ---------- */
+@media (max-width: 600px) {
+  .lab-grid.three .stage .hud { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xs); }
+  .lab-grid.three .stage .hud .value { font-size: 22px; }
+}

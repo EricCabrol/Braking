@@ -12,7 +12,7 @@
       "path": "chapters/grip/",
       "title": { "fr": "Le pneu et l’adhérence", "en": "Tyre and grip" },
       "summary": { "fr": "Pseudo-glissement, courbe μ–glissement, ellipse d’adhérence.", "en": "Slip ratio, the μ–slip curve, the friction ellipse." },
-      "minutes": 15, "tags": ["road", "track"], "prerequisites": [], "status": "soon"
+      "minutes": 15, "tags": ["road", "track"], "prerequisites": [], "status": "ready"
     },
     {
       "id": "weight-transfer",

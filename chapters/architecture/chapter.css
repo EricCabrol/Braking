@@ -1,0 +1,85 @@
+/* System architecture: what only this chapter draws. Shared lab and chart styles are in assets/css/lab.css. */
+
+/* ---------- the brake chain (2D, in the stage, above the HUD) ---------- */
+.stage .chain-view { position: absolute; left: 0; right: 0; top: 48px; bottom: 120px; width: 100%; height: calc(100% - 168px); font-family: var(--font); }
+.chain-view .tyre { fill: #222; stroke: #3c3c3c; stroke-width: 2; }
+.chain-view .ground { stroke: #4a4a4a; stroke-width: 2; }
+.chain-view .rim { fill: #6f6f6f; }
+.chain-view .hub { fill: #9a9a9a; }
+.chain-view .disc { fill: #b8b8b8; }
+.chain-view .caliper { fill: #3c3c3c; stroke: #5a5a5a; }
+.chain-view .piston { fill: #d0d0d0; }
+.chain-view .pad { fill: #7a7a7a; stroke: #2a2a2a; }
+.chain-view .pipe { fill: none; stroke-width: 5; stroke-linejoin: round; }
+.chain-view .reservoir { fill: #262626; stroke: #6a6a6a; }
+.chain-view .stem { fill: #4a4a4a; }
+.chain-view .body { fill: #303030; stroke: #5a5a5a; }
+.chain-view .low { fill: #262626; }
+.chain-view .spring { fill: none; stroke: #e8e8e8; stroke-width: 1.5; stroke-opacity: 0.7; }
+.chain-view .rod { fill: #b8b8b8; }
+.chain-view .wall { stroke: #4a4a4a; stroke-width: 3; stroke-dasharray: 2 5; }
+.chain-view .booster { fill: #222; stroke: #8a8a8a; stroke-width: 2; }
+.chain-view .booster.off { stroke: #4a4a4a; stroke-dasharray: 6 5; }
+.chain-view .diaphragm { fill: none; stroke: #b8b8b8; stroke-width: 3; }
+.chain-view .failed { fill: var(--primary); font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+.chain-view .bracket { fill: none; stroke: #5a5a5a; stroke-width: 4; }
+.chain-view .pedal { fill: none; stroke: #d0d0d0; stroke-width: 8; stroke-linecap: round; }
+.chain-view .pedal-pad { fill: #e8e8e8; }
+.chain-view .pivot { fill: #181818; stroke: #fff; stroke-width: 2; }
+.chain-view .rod-line { stroke: #b8b8b8; stroke-width: 5; }
+.chain-view .foot { stroke: #fff; stroke-width: 4; }
+.chain-view .foot-head { fill: #fff; }
+.chain-view .road-force { fill: none; stroke: var(--primary); stroke-width: 2.5; }
+.chain-view .road-force-dot { fill: var(--primary); }
+/* names and values: a dark halo keeps them readable over the drawing */
+.chain-view text { paint-order: stroke; stroke: #181818; stroke-width: 4px; stroke-linejoin: round; }
+.chain-view .tag-name, .chain-view .plain { fill: var(--body); font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+.chain-view .tag-value { fill: #fff; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.chain-view .tag-value.red { fill: var(--primary); }
+
+/* ---------- booster curve ---------- */
+.chart .curve { stroke: #e8e8e8; stroke-width: 3; fill: none; stroke-linejoin: round; }
+.chart .curve-off { stroke: #8a8a8a; stroke-width: 1.5; stroke-dasharray: 6 4; fill: none; }
+.chart .lock { stroke: var(--primary); stroke-width: 2; }
+.chart .knee { fill: #181818; stroke: #fff; stroke-width: 2; }
+.chart .note-label { fill: #fff; font-size: 11px; font-weight: 600; }
+.chart .op { fill: var(--primary); stroke: #fff; stroke-width: 2; }
+
+/* ---------- lab readouts under the chart: 3 x 2 ---------- */
+.lab-chart .outs.results { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: var(--space-sm); }
+.outs.results .label { min-height: 2.7em; }
+@media (min-width: 1001px) and (max-width: 1299px) {
+  .lab-grid.three .lab-chart > .outs { width: min(100%, 760px); }
+}
+
+/* ---------- two circuits ---------- */
+.circuits .label.sub { display: block; margin: var(--space-sm) 0 var(--space-xxs); }
+.circ-outs { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: var(--space-xs); }
+.circ-outs .label { min-height: 2.7em; }
+.circ-outs b { font-size: 17px; }
+.circ-fig svg { display: block; max-width: 460px; margin: 0 auto var(--space-xs); }
+.circ-fig .car-body { fill: #222; stroke: #4a4a4a; stroke-width: 2; }
+.circ-fig .cabin { fill: none; stroke: #2e2e2e; stroke-width: 2; }
+.circ-fig .wheel { fill: #4a4a4a; }
+.circ-fig .wheel.off { fill: #262626; stroke: #4a4a4a; stroke-dasharray: 3 3; }
+.circ-fig .pipe { fill: none; stroke-width: 4; stroke-linejoin: round; }
+.circ-fig .pipe.c1 { stroke: var(--primary); }
+.circ-fig .pipe.c2 { stroke: #e8e8e8; }
+.circ-fig .pipe.off { stroke: #4a4a4a; stroke-dasharray: 5 5; }
+.circ-fig .mc.c1 { fill: var(--primary); }
+.circ-fig .mc.c2 { fill: #e8e8e8; }
+.circ-fig .mc.off { fill: #4a4a4a; }
+.circ-fig .drop { fill: #8a8a8a; }
+.circ-fig .leak { fill: #b8b8b8; font-size: 11px; font-weight: 600; paint-order: stroke; stroke: #222; stroke-width: 4px; }
+.circ-fig .force { stroke: var(--primary); stroke-width: 5; }
+.circ-fig .force-head { fill: var(--primary); }
+.circ-fig .yaw { fill: none; stroke: #fff; stroke-width: 3; }
+.circ-fig .yaw-head { fill: #fff; }
+.circ-fig .plain { fill: var(--body); font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+.circ-fig .plain.small { font-size: 9px; fill: var(--body-read); }
+
+/* ---------- phone: keep the HUD on one row ---------- */
+@media (max-width: 600px) {
+  .lab-grid.three .stage .hud { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xs); }
+  .lab-grid.three .stage .hud .value { font-size: 22px; }
+}

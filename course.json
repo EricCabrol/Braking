@@ -33,7 +33,7 @@
       "path": "chapters/architecture/",
       "title": { "fr": "Architecture du système", "en": "System architecture" },
       "summary": { "fr": "Pédale, assistance, maître-cylindre, circuits en X et en H.", "en": "Pedal, booster, master cylinder, X and H splits." },
-      "minutes": 15, "tags": ["road"], "prerequisites": [], "status": "soon"
+      "minutes": 15, "tags": ["road"], "prerequisites": [], "status": "ready"
     },
     {
       "id": "components",

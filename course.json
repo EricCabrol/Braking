@@ -5,13 +5,13 @@
       "path": "chapters/energy/",
       "title": { "fr": "Freiner, c’est chauffer", "en": "Braking means heating" },
       "summary": { "fr": "Attentes, contraintes, et l’énergie cinétique à dissiper.", "en": "Expectations, constraints, and the kinetic energy to get rid of." },
-      "minutes": 10, "tags": ["road", "track"], "prerequisites": [], "status": "soon"
+      "minutes": 10, "tags": ["road", "track"], "prerequisites": [], "status": "ready"
     },
     {
       "id": "grip",
       "path": "chapters/grip/",
       "title": { "fr": "Le pneu et l’adhérence", "en": "Tyre and grip" },
-      "summary": { "fr": "Pseudo-glissement, courbe μ–glissement, ellipse d’adhérence.", "en": "Slip ratio, the μ–slip curve, the friction ellipse." },
+      "summary": { "fr": "Pseudo-glissement, courbe μ–glissement, pourquoi l’ABS.", "en": "Slip ratio, the μ–slip curve, why ABS." },
       "minutes": 15, "tags": ["road", "track"], "prerequisites": [], "status": "ready"
     },
     {

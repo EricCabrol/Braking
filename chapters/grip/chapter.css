@@ -42,17 +42,6 @@
 .chart .lock-pt { fill: #181818; stroke: #fff; stroke-width: 2; }
 .chart-legend .sw { margin-left: 0; margin-right: 8px; }
 
-/* ---------- friction circle ---------- */
-.circle-fig { max-width: 460px; justify-self: center; width: 100%; }
-.circle-fig svg { touch-action: none; cursor: grab; }
-.circle-fig svg:active { cursor: grabbing; }
-.circle-outs { grid-template-columns: repeat(3, 1fr); margin-top: var(--space-xs); }
-.chart .ring { fill: rgba(255, 255, 255, 0.04); stroke: #e8e8e8; stroke-width: 3; }
-.chart .axis-line { stroke: #3a3a3a; }
-.chart .lat-left { stroke: #e8e8e8; stroke-width: 2; stroke-dasharray: 5 4; }
-.chart .vec { stroke: var(--primary); stroke-width: 3; }
-.chart .handle { fill: var(--primary); stroke: #fff; stroke-width: 2; }
-.chart .dir-label { fill: var(--body-read); font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
 
 /* ---------- phone: keep the HUD on one row, under the contact patch ---------- */
 @media (max-width: 600px) {

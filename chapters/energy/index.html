@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freiner, c’est chauffer</title>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/lab.css">
+<link rel="stylesheet" href="chapter.css">
+<script src="../../assets/js/mathjax-config.js"></script>
+<script src="../../vendor/mathjax/tex-svg.js" defer></script>
+</head>
+<body>
+<header id="site-header"></header>
+
+<main>
+  <!-- ============ hero ============ -->
+  <section class="hero chapter-hero">
+    <div class="wrap">
+      <span class="label red"><span data-ui="chapter"></span> <span data-chapter-number></span> · <span data-i18n="kicker"></span></span>
+      <h1 class="display-xl" data-i18n="title"></h1>
+      <p class="lead" data-i18n="lead"></p>
+      <div id="prereq"></div>
+    </div>
+  </section>
+
+  <!-- ============ lab: settings | braking car | braking power ============ -->
+  <section class="lab">
+    <div class="lab-grid three">
+      <aside class="panel">
+        <span class="label" data-i18n="lab.kicker"></span>
+        <h2 class="display-md" data-i18n="lab.title"></h2>
+        <p class="caption" data-i18n="lab.how"></p>
+
+        <span class="label sub" data-i18n="lab.car"></span>
+        <div class="presets" id="cars"></div>
+
+        <div class="field">
+          <div class="top"><span class="label" data-i18n="f.speed"></span><output id="o-speed"></output></div>
+          <input type="range" id="r-speed" min="30" step="5">
+        </div>
+        <div class="field">
+          <div class="top"><span class="label" data-i18n="f.decel"></span><output id="o-decel"></output></div>
+          <input type="range" id="r-decel" min="0.3" step="0.05">
+        </div>
+        <button class="btn play" id="play" type="button" data-i18n="lab.play"></button>
+      </aside>
+
+      <div class="stage" id="stage">
+        <span class="badge lift" id="fast" hidden></span>
+        <svg id="scene" class="scene-view" viewBox="0 0 600 400" role="img"></svg>
+        <div class="hud specs">
+          <div class="spec"><div class="value red" id="h-speed">0</div><span class="label" data-i18n="hud.speed"></span></div>
+          <div class="spec"><div class="value" id="h-power">0</div><span class="label" data-i18n="hud.power"></span></div>
+          <div class="spec"><div class="value" id="h-energy">0</div><span class="label" data-i18n="hud.energy"></span></div>
+        </div>
+      </div>
+
+      <figure class="chart lab-chart">
+        <svg id="chart" viewBox="0 0 560 330" role="img"></svg>
+        <figcaption class="chart-legend caption">
+          <span><i class="ln red"></i><span data-i18n="chart.power"></span></span>
+          <span><i class="ln dash"></i><span data-i18n="chart.engine"></span></span>
+          <span><i class="sw area"></i><span data-i18n="chart.area"></span></span>
+        </figcaption>
+        <div class="outs results">
+          <div><span class="label" data-i18n="out.energy"></span><b id="o-e" class="red"></b></div>
+          <div><span class="label" data-i18n="out.height"></span><b id="o-h"></b></div>
+          <div><span class="label" data-i18n="out.dist"></span><b id="o-d"></b></div>
+          <div><span class="label" data-i18n="out.time"></span><b id="o-t"></b></div>
+          <div><span class="label" data-i18n="out.power"></span><b id="o-p" class="red"></b></div>
+          <div><span class="label" data-i18n="out.heat"></span><b id="o-dt"></b></div>
+        </div>
+      </figure>
+    </div>
+    <div class="wrap stage-notes">
+      <p class="caption" data-i18n="legend"></p>
+    </div>
+  </section>
+
+  <!-- ============ what a brake must do ============ -->
+  <section class="band">
+    <div class="wrap">
+      <span class="label" data-i18n="needs.kicker"></span>
+      <h2 class="display-lg" data-i18n="needs.title"></h2>
+      <div class="cols-2">
+        <div><h3 class="display-md" data-i18n="needs.expect"></h3><div class="needs" data-i18n="needs.expect.list"></div></div>
+        <div><h3 class="display-md" data-i18n="needs.constr"></h3><div class="needs" data-i18n="needs.constr.list"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ from the pedal to the road ============ -->
+  <section class="band">
+    <div class="wrap">
+      <span class="label" data-i18n="chain.kicker"></span>
+      <h2 class="display-lg" data-i18n="chain.title"></h2>
+      <p class="lead" data-i18n="chain.text"></p>
+      <ol class="chain">
+        <li data-i18n="chain.1"></li>
+        <li data-i18n="chain.2"></li>
+        <li data-i18n="chain.3"></li>
+        <li data-i18n="chain.4"></li>
+        <li data-i18n="chain.5"></li>
+        <li data-i18n="chain.6"></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ model ============ -->
+  <section class="band">
+    <div class="wrap">
+      <span class="label" data-i18n="model.kicker"></span>
+      <h2 class="display-lg" data-i18n="model.title"></h2>
+      <div class="cols-2">
+        <div>
+          <div data-i18n="model.intro"></div>
+          <div class="eq" data-i18n="model.energy"></div>
+          <div class="eq" data-i18n="model.power"></div>
+        </div>
+        <div>
+          <div class="eq" data-i18n="model.dist"></div>
+          <div class="eq" data-i18n="model.heat"></div>
+          <div data-i18n="model.hyp"></div>
+        </div>
+      </div>
+      <div class="cols-2">
+        <div class="note"><span class="label red" data-i18n="note.v2.label"></span><div data-i18n="note.v2"></div></div>
+        <div class="note"><span class="label red" data-i18n="note.grip.label"></span><div data-i18n="note.grip"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ track ============ -->
+  <section class="livery">
+    <div class="wrap">
+      <span class="label" data-i18n="track.kicker"></span>
+      <h2 class="display-lg" data-i18n="track.title"></h2>
+      <div class="cols-2 track-text" data-i18n="track.text"></div>
+    </div>
+  </section>
+
+  <!-- ============ takeaways ============ -->
+  <section class="light band">
+    <div class="wrap">
+      <span class="label" data-i18n="takeaways.kicker"></span>
+      <h2 class="display-lg" data-i18n="takeaways.title"></h2>
+      <ol class="takeaways">
+        <li><div data-i18n="takeaways.1"></div></li>
+        <li><div data-i18n="takeaways.2"></div></li>
+        <li><div data-i18n="takeaways.3"></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <nav id="chapter-nav"></nav>
+</main>
+
+<footer id="site-footer"></footer>
+<script type="module" src="chapter.js"></script>
+</body>
+</html>

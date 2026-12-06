@@ -1,0 +1,62 @@
+/* Braking means heating: what only this chapter draws. Shared lab and chart styles are in assets/css/lab.css. */
+
+/* ---------- braking car (2D, in the stage, above the HUD) ---------- */
+.stage .scene-view { position: absolute; left: 0; right: 0; top: 40px; bottom: 120px; width: 100%; height: calc(100% - 160px); font-family: var(--font); }
+.scene-view .ground { stroke: #4a4a4a; stroke-width: 2; }
+.scene-view .dash { stroke: #6a6a6a; stroke-width: 3; }
+.scene-view .body { fill: var(--primary); }
+.scene-view .shine { stroke: rgba(255, 255, 255, 0.35); stroke-width: 2; fill: none; }
+.scene-view .glass { fill: #262626; }
+.scene-view .arch { fill: var(--canvas); }
+.scene-view .shadow { fill: rgba(0, 0, 0, 0.45); }
+.scene-view .tyre { fill: #1e1e1e; stroke: #3a3a3a; stroke-width: 2; }
+.scene-view .spoke { stroke: #c4c4c4; stroke-width: 5; stroke-linecap: round; }
+.scene-view .hub { fill: #d0d0d0; }
+.scene-view .caliper { fill: #9a9a9a; }
+/* stopping distance ruler */
+.scene-view .seg-react { fill: #6a6a6a; }
+.scene-view .seg-brake { fill: var(--primary); }
+.scene-view .tick { stroke: #4a4a4a; }
+.scene-view .tick-label { fill: var(--body); font-size: 11px; font-variant-numeric: tabular-nums; }
+.scene-view .seg-label { fill: var(--body-read); font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+.scene-view .seg-label.red { fill: var(--primary); }
+.scene-view .pos { fill: #fff; }
+.scene-view .dir { stroke: #9a9a9a; stroke-width: 2; fill: none; }
+.scene-view .dir-head { fill: #9a9a9a; }
+.scene-view .small { fill: var(--body); font-size: 11px; letter-spacing: 1.1px; text-transform: uppercase; font-weight: 600; }
+
+/* ---------- braking power ---------- */
+.chart .p-area { fill: rgba(218, 41, 28, 0.3); }
+.chart .p-line { stroke: var(--primary); stroke-width: 3; fill: none; stroke-linejoin: round; }
+.chart .engine { stroke: #9a9a9a; stroke-width: 2; stroke-dasharray: 6 4; }
+.chart .note-label { fill: #fff; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.chart .engine-label { fill: #9a9a9a; font-size: 11px; font-weight: 600; }
+.chart .now { fill: var(--primary); stroke: #fff; stroke-width: 2; }
+.chart-legend .sw { margin-left: 0; margin-right: 8px; }
+.sw.area { background: rgba(218, 41, 28, 0.45); }
+
+/* ---------- expectations and constraints ---------- */
+.needs ul { list-style: none; padding: 0; margin: var(--space-xs) 0 0; border-top: 1px solid var(--hairline); }
+.needs li { padding: var(--space-xs) 0; border-bottom: 1px solid var(--hairline); color: var(--body-read); }
+.needs li strong { display: block; color: var(--ink); font-weight: 600; }
+
+/* ---------- from the pedal to the road ---------- */
+.chain { list-style: none; padding: 0; margin: var(--space-md) 0 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-xs); counter-reset: c; }
+.chain li { position: relative; border-top: 2px solid var(--primary); padding-top: var(--space-xs); color: var(--body); font-size: 14px; counter-increment: c; }
+.chain li::before { content: "0" counter(c); display: block; color: var(--primary); font-size: 13px; font-weight: 700; letter-spacing: 1px; }
+.chain li strong { display: block; color: var(--ink); font-size: 17px; font-weight: 600; margin: 4px 0; }
+@media (max-width: 1000px) { .chain { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- phone: keep the HUD on one row ---------- */
+@media (max-width: 600px) {
+  .lab-grid.three .stage .hud { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xs); }
+  .lab-grid.three .stage .hud .value { font-size: 22px; }
+}
+
+/* ---------- lab readouts under the chart: 3 x 2, values on one line per row ---------- */
+.lab-chart .outs.results { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: var(--space-sm); }
+.outs.results .label { min-height: 2.7em; }  /* room for two lines: the values line up */
+.outs.results small { display: block; margin-top: 2px; }
+@media (min-width: 1001px) and (max-width: 1299px) {
+  .lab-grid.three .lab-chart > .outs { width: min(100%, 760px); }
+}

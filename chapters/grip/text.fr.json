@@ -59,24 +59,13 @@
   "note.values.label": "Ordres de grandeur",
   "note.values": "<p>Adhérence maximale : plus de 1 sur route sèche avec un bon enrobé, environ 0,7 sur route mouillée, 0,35 sur neige, 0,1 sur verglas. Pic vers 10 à 15 % de glissement. Roue bloquée : environ 20 % de moins qu’au pic.</p>",
 
-  "circle.kicker": "Freiner et tourner",
-  "circle.title": "Le cercle d’adhérence.",
-  "circle.text": "<p>Le pneu n’a qu’un seul « budget » d’adhérence, μN, à partager entre le freinage et le virage. L’effort total, quelle que soit sa direction, reste dans un cercle de rayon μN. En réalité c’est plutôt une ellipse, un peu plus large en longitudinal, mais l’idée est la même.</p><p>Déplacez le point rouge : plus on freine, moins il reste d’adhérence pour tourner (pointillés). À 100 % de freinage, il n’en reste plus : c’est pourquoi un essieu bloqué ne tient plus la trajectoire, et pourquoi l’arrière part en tête-à-queue au chapitre 04.</p>",
-  "circle.eq": "$$\\sqrt{T_x^2 + T_y^2} \\le \\mu\\,N$$",
-  "circle.brake": "Freinage",
-  "circle.lat": "Virage",
-  "circle.left": "Virage max",
-  "circle.down": "Freinage",
-  "circle.up": "Accélération",
-  "circle.side": "Virage",
-
   "track.kicker": "Sur la piste",
   "track.title": "Juste avant le pic.",
-  "track.text": "<p>Un pneu slick sur un bitume chaud peut dépasser 1,5 de μ, mais son pic est plus étroit : il pardonne moins. Sans ABS, le pilote dose la pédale pour rester juste avant le pic. Un blocage use la gomme toujours au même endroit et laisse un méplat, qui fait vibrer la voiture jusqu’au prochain changement de pneus.</p><p>En entrée de virage, il relâche progressivement les freins en tournant : il glisse le long du cercle d’adhérence, en échangeant de l’effort de freinage contre de l’effort latéral. C’est le « trail braking ».</p>",
+  "track.text": "<p>Un pneu slick sur un bitume chaud peut dépasser 1,5 de μ, mais son pic est plus étroit : il pardonne moins. Sans ABS, le pilote dose la pédale pour rester juste avant le pic, au moment où il sent la roue commencer à décrocher.</p><p>Un blocage use la gomme toujours au même endroit et laisse un méplat, qui fait vibrer la voiture jusqu’au prochain changement de pneus. Et une roue bloquée ne se dirige plus : la voiture continue tout droit.</p>",
 
   "takeaways.kicker": "À retenir",
   "takeaways.title": "Trois idées.",
   "takeaways.1": "<strong>Une roue qui freine glisse toujours un peu.</strong> Le pseudo-glissement $g = (V - R\\omega)/V$ est ce qui permet à la gomme, cisaillée dans l’aire de contact, de transmettre l’effort.",
   "takeaways.2": "<strong>L’adhérence passe par un pic vers 10 à 15 % de glissement</strong>, quand toute l’aire de contact glisse. Au-delà, elle baisse jusqu’à environ 0,8 μ roue bloquée, et la roue file vers le blocage : d’où l’ABS.",
-  "takeaways.3": "<strong>Freinage et virage se partagent la même adhérence</strong>, dans un cercle de rayon μN. Une roue qui freine à fond ne tient plus en latéral."
+  "takeaways.3": "<strong>L’effort de freinage d’une roue vaut μ(g)·N.</strong> Le pneu et le revêtement fixent μ(g) ; la charge N dépend du report de charge (chapitre 03)."
 }

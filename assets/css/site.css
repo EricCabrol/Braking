@@ -151,7 +151,7 @@ a.row:hover .go { color: var(--ink); }
 .takeaways li::before { content: "0" counter(k); color: var(--primary); font-size: 26px; font-weight: 500; }
 
 /* ---------- maths ---------- */
-.eq { margin: var(--space-sm) 0; overflow-x: auto; color: var(--ink); font-size: 1.1em; }
+.eq { margin: var(--space-sm) 0; overflow-x: auto; overflow-y: hidden; padding-bottom: 4px; color: var(--ink); font-size: 1.1em; }
 mjx-container[display="true"] { margin: 0.6em 0 !important; }
 
 /* ---------- range sliders ---------- */

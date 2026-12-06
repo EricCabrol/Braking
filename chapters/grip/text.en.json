@@ -59,24 +59,13 @@
   "note.values.label": "Orders of magnitude",
   "note.values": "<p>Peak grip: over 1 on a dry road with good asphalt, about 0.7 on a wet road, 0.35 on snow, 0.1 on ice. Peak at around 10 to 15 % slip. Locked wheel: about 20 % below the peak.</p>",
 
-  "circle.kicker": "Braking and turning",
-  "circle.title": "The friction circle.",
-  "circle.text": "<p>The tyre has a single grip “budget”, μN, to share between braking and cornering. The total force, whatever its direction, stays inside a circle of radius μN. In reality it is more of an ellipse, slightly wider lengthwise, but the idea is the same.</p><p>Move the red dot: the harder you brake, the less grip is left for turning (dashed line). At 100 % braking, none is left: this is why a locked axle no longer holds its line, and why the rear spins round in chapter 04.</p>",
-  "circle.eq": "$$\\sqrt{T_x^2 + T_y^2} \\le \\mu\\,N$$",
-  "circle.brake": "Braking",
-  "circle.lat": "Cornering",
-  "circle.left": "Max cornering",
-  "circle.down": "Braking",
-  "circle.up": "Acceleration",
-  "circle.side": "Cornering",
-
   "track.kicker": "On track",
   "track.title": "Just short of the peak.",
-  "track.text": "<p>A slick tyre on hot asphalt can exceed a μ of 1.5, but its peak is narrower: it is less forgiving. Without ABS, the driver modulates the pedal to stay just short of the peak. A lock-up wears the rubber at a single spot and leaves a flat spot, which shakes the car until the next tyre change.</p><p>On corner entry, the driver eases off the brakes while turning in: sliding along the friction circle, trading braking force for cornering force. This is trail braking.</p>",
+  "track.text": "<p>A slick tyre on hot asphalt can exceed a μ of 1.5, but its peak is narrower: it is less forgiving. Without ABS, the driver modulates the pedal to stay just short of the peak, at the point where the wheel starts to let go.</p><p>A lock-up wears the rubber at a single spot and leaves a flat spot, which shakes the car until the next tyre change. And a locked wheel can no longer steer: the car goes straight on.</p>",
 
   "takeaways.kicker": "Key points",
   "takeaways.title": "Three ideas.",
   "takeaways.1": "<strong>A braking wheel always slips a little.</strong> Slip, $s = (V - R\\omega)/V$, is what lets the rubber, sheared in the contact patch, pass on the force.",
   "takeaways.2": "<strong>Grip peaks at around 10 to 15 % slip</strong>, when the whole contact patch slides. Beyond that, it drops to about 0.8 μ for a locked wheel, and the wheel runs into a lock: hence ABS.",
-  "takeaways.3": "<strong>Braking and cornering share the same grip</strong>, inside a circle of radius μN. A wheel braking at full force has no cornering grip left."
+  "takeaways.3": "<strong>A wheel’s braking force is μ(s)·N.</strong> The tyre and the road set μ(s); the load N depends on weight transfer (chapter 03)."
 }

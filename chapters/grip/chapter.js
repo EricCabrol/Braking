@@ -1,5 +1,4 @@
-// Chapter "Tyre and grip": a braking wheel (slip, contact patch with the brush model), the grip-slip curve,
-// and the friction circle. All grips are shares of the wheel load N.
+// Chapter "Tyre and grip": a braking wheel (slip, contact patch with the brush model), and the grip-slip curve. All grips are shares of the wheel load N.
 import { initPage, t, fmt, onLang } from '../../assets/js/shell.js';
 
 const PEAK = 0.12;            // slip at the grip peak ("Braking 101": 10 to 15 %)
@@ -185,41 +184,5 @@ function drawChart() {
   $('chart').innerHTML = c;
 }
 
-// ---------------------------------------------------------------- friction circle
-const C = { cx: 210, cy: 205, R: 150 };
-const fc = { x: 0, y: 0.6 };   // lateral and braking shares of mu N (braking: downward)
-
-function drawCircle() {
-  const { cx, cy, R } = C, lat = Math.sqrt(Math.max(0, 1 - fc.y * fc.y));
-  const hx = cx + fc.x * R, hy = cy + fc.y * R;
-  $('circle').innerHTML = `
-    <line class="axis-line" x1="${cx - R - 10}" y1="${cy}" x2="${cx + R + 10}" y2="${cy}"/>
-    <line class="axis-line" x1="${cx}" y1="${cy - R - 10}" x2="${cx}" y2="${cy + R + 10}"/>
-    <circle class="ring" cx="${cx}" cy="${cy}" r="${R}"/>
-    <line class="lat-left" x1="${cx - lat * R}" y1="${hy}" x2="${cx + lat * R}" y2="${hy}"/>
-    <line class="vec" x1="${cx}" y1="${cy}" x2="${hx}" y2="${hy}"/>
-    <circle class="handle" cx="${hx}" cy="${hy}" r="11"/>
-    <text class="dir-label" x="${cx}" y="${cy + R + 34}" text-anchor="middle">${t('circle.down')}</text>
-    <text class="dir-label" x="${cx}" y="${cy - R - 20}" text-anchor="middle">${t('circle.up')}</text>
-    <text class="dir-label" x="${cx + R + 8}" y="${cy - 8}" text-anchor="end">${t('circle.side')}</text>
-    <text class="dir-label" x="${cx - R - 8}" y="${cy - 8}">${t('circle.side')}</text>`;
-  $('c-brake').textContent = `${fmt(100 * fc.y)} %`;
-  $('c-lat').textContent = `${fmt(100 * Math.abs(fc.x))} %`;
-  $('c-left').textContent = `${fmt(100 * lat)} %`;
-}
-
-// drag the red point; it stays inside the circle and on the braking side
-const svgC = $('circle');
-function drag(e) {
-  const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(svgC.getScreenCTM().inverse());
-  let x = (pt.x - C.cx) / C.R, y = Math.max(0, (pt.y - C.cy) / C.R);
-  const r = Math.hypot(x, y);
-  if (r > 1) { x /= r; y /= r; }
-  Object.assign(fc, { x, y });
-  drawCircle();
-}
-svgC.addEventListener('pointerdown', e => { svgC.setPointerCapture(e.pointerId); drag(e); });
-svgC.addEventListener('pointermove', e => { if (svgC.hasPointerCapture(e.pointerId)) drag(e); });
-
-onLang(() => { refresh(); drawCircle(); });
+onLang(refresh);
 initPage({ chapter: 'grip' });

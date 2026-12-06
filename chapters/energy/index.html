@@ -7,6 +7,9 @@
 <link rel="stylesheet" href="../../assets/css/site.css">
 <link rel="stylesheet" href="../../assets/css/lab.css">
 <link rel="stylesheet" href="chapter.css">
+<script type="importmap">
+{ "imports": { "three": "../../vendor/three/three.module.js", "three/addons/": "../../vendor/three/jsm/" } }
+</script>
 <script src="../../assets/js/mathjax-config.js"></script>
 <script src="../../vendor/mathjax/tex-svg.js" defer></script>
 </head>
@@ -47,8 +50,12 @@
       </aside>
 
       <div class="stage" id="stage">
+        <svg id="ruler" class="ruler" viewBox="0 0 600 84" role="img"></svg>
         <span class="badge lift" id="fast" hidden></span>
-        <svg id="scene" class="scene-view" viewBox="0 0 600 400" role="img"></svg>
+        <div class="views">
+          <button class="chip" type="button" data-view="quarter" aria-pressed="true" data-i18n="view.quarter"></button>
+          <button class="chip" type="button" data-view="side" aria-pressed="false" data-i18n="view.side"></button>
+        </div>
         <div class="hud specs">
           <div class="spec"><div class="value red" id="h-speed">0</div><span class="label" data-i18n="hud.speed"></span></div>
           <div class="spec"><div class="value" id="h-power">0</div><span class="label" data-i18n="hud.power"></span></div>
@@ -75,6 +82,7 @@
     </div>
     <div class="wrap stage-notes">
       <p class="caption" data-i18n="legend"></p>
+      <p class="caption" data-i18n="credit"></p>
     </div>
   </section>
 

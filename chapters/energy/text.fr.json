@@ -27,11 +27,13 @@
   "hud.speed": "Vitesse",
   "hud.power": "Puissance de freinage",
   "hud.energy": "Énergie dissipée",
-  "legend": "En haut, la distance d’arrêt : la réaction (gris, 1 s pendant laquelle la voiture n’a pas encore freiné), puis le freinage (rouge). Les disques rougissent avec leur échauffement moyen, sans refroidissement. La route défile plus lentement qu’en réalité, et les arrêts longs sont accélérés. Pièces en rotation : +4 % de masse. Pas de temps de réaction pour la F1 : le pilote freine à un repère.",
+  "view.quarter": "3/4",
+  "view.side": "Profil",
+  "legend": "En haut, la distance d’arrêt : la réaction (gris, 1 s pendant laquelle la voiture n’a pas encore freiné), puis le freinage (rouge). Le sol défile plus lentement qu’en réalité, et les arrêts longs sont accélérés. La voiture affichée est la même quel que soit le véhicule choisi. Pièces en rotation : +4 % de masse. Pas de temps de réaction pour la F1 : le pilote freine à un repère.",
+  "credit": "Modèle 3D : « porsche 911 gt3 rs (991.1) » par amogusstrikesback2, <a href='http://creativecommons.org/licenses/by/4.0/' target='_blank' rel='noopener'>CC BY 4.0</a> (<a href='https://sketchfab.com/3d-models/porsche-911-gt3-rs-9911-bb281f892ee94a07abe37e3ac8935f49' target='_blank' rel='noopener'>source</a>), roues séparées au chargement et mise à l’échelle.",
 
   "scene.react": "Réaction",
   "scene.brake": "Freinage",
-  "scene.dir": "Sens de marche",
 
   "chart.power": "Puissance de freinage",
   "chart.engine": "Puissance du moteur",

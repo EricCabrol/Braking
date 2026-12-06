@@ -1,29 +1,16 @@
 /* Braking means heating: what only this chapter draws. Shared lab and chart styles are in assets/css/lab.css. */
 
-/* ---------- braking car (2D, in the stage, above the HUD) ---------- */
-.stage .scene-view { position: absolute; left: 0; right: 0; top: 40px; bottom: 120px; width: 100%; height: calc(100% - 160px); font-family: var(--font); }
-.scene-view .ground { stroke: #4a4a4a; stroke-width: 2; }
-.scene-view .dash { stroke: #6a6a6a; stroke-width: 3; }
-.scene-view .body { fill: var(--primary); }
-.scene-view .shine { stroke: rgba(255, 255, 255, 0.35); stroke-width: 2; fill: none; }
-.scene-view .glass { fill: #262626; }
-.scene-view .arch { fill: var(--canvas); }
-.scene-view .shadow { fill: rgba(0, 0, 0, 0.45); }
-.scene-view .tyre { fill: #1e1e1e; stroke: #3a3a3a; stroke-width: 2; }
-.scene-view .spoke { stroke: #c4c4c4; stroke-width: 5; stroke-linecap: round; }
-.scene-view .hub { fill: #d0d0d0; }
-.scene-view .caliper { fill: #9a9a9a; }
-/* stopping distance ruler */
-.scene-view .seg-react { fill: #6a6a6a; }
-.scene-view .seg-brake { fill: var(--primary); }
-.scene-view .tick { stroke: #4a4a4a; }
-.scene-view .tick-label { fill: var(--body); font-size: 11px; font-variant-numeric: tabular-nums; }
-.scene-view .seg-label { fill: var(--body-read); font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
-.scene-view .seg-label.red { fill: var(--primary); }
-.scene-view .pos { fill: #fff; }
-.scene-view .dir { stroke: #9a9a9a; stroke-width: 2; fill: none; }
-.scene-view .dir-head { fill: #9a9a9a; }
-.scene-view .small { fill: var(--body); font-size: 11px; letter-spacing: 1.1px; text-transform: uppercase; font-weight: 600; }
+/* ---------- 3D stage: stopping distance ruler across the top, views and badge under it ---------- */
+.stage .ruler { position: absolute; top: 8px; left: 0; right: 0; width: 100%; height: auto; pointer-events: none; z-index: 2; font-family: var(--font); }
+.stage .views { top: 96px; }
+.stage .lift { top: 96px; }
+.ruler .seg-react { fill: #6a6a6a; }
+.ruler .seg-brake { fill: var(--primary); }
+.ruler .tick { stroke: #4a4a4a; }
+.ruler .tick-label { fill: var(--body); font-size: 11px; font-variant-numeric: tabular-nums; }
+.ruler .seg-label { fill: var(--body-read); font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+.ruler .seg-label.red { fill: var(--primary); }
+.ruler .pos { fill: #fff; }
 
 /* ---------- braking power ---------- */
 .chart .p-area { fill: rgba(218, 41, 28, 0.3); }

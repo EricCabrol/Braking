@@ -1,6 +1,8 @@
 // Chapter "Braking means heating": a car brakes to a stop at constant deceleration. Kinetic energy, braking power
 // against engine power, stopping distance, and the temperature rise of the discs (no cooling: an order of magnitude).
+// The car is the 3D 911 of car-stage.js, whatever the vehicle chosen.
 import { initPage, t, fmt, onLang } from '../../assets/js/shell.js';
+import { createCarStage } from '../../assets/js/car-stage.js';
 
 const G = 9.81;
 const ROT = 0.04;     // rotating parts (wheels, discs, drivetrain) add about 4 % to the mass: m = I / R^2
@@ -80,35 +82,24 @@ function refresh() {
   $('o-t').textContent = `${fmt(k.tb, 1)} s`;
   $('o-p').innerHTML = `${txt(fmtP(k.Pmax))} <small>${t('out.ratio').replace('{n}', fmt(k.Pmax / (k.c.P * 1e3), 1))}</small>`;
   $('o-dt').textContent = `+${fmt(k.dT)} °C`;
-  drawScene();
+  drawRuler();
   drawChart();
   live();
 }
 
-// ---------------------------------------------------------------- scene: the car, the road, the stopping distance
-const CY = 312, R = 38, GROUND = CY + R, WHEELS = [185, 415];
-const RX0 = 40, RX1 = 560;   // ruler, 0 to the stopping distance
-let ref = {}, angle = 0, offset = 0;
-
-// disc colour from its temperature rise: grey, dark red, orange, yellow-white
-const HEAT = [[0, [74, 74, 74]], [150, [110, 40, 28]], [350, [190, 50, 26]], [550, [255, 106, 26]], [800, [255, 214, 130]]];
-function heat(dT) {
-  let i = 1;
-  while (i < HEAT.length - 1 && dT > HEAT[i][0]) i++;
-  const [t0, a] = HEAT[i - 1], [t1, b] = HEAT[i], f = Math.min(1, Math.max(0, (dT - t0) / (t1 - t0)));
-  return `rgb(${a.map((x, j) => Math.round(x + f * (b[j] - x))).join(',')})`;
-}
+// ---------------------------------------------------------------- stopping distance ruler, over the 3D stage
+const RX0 = 40, RX1 = 560;   // 0 to the stopping distance
+let ref = {};
 
 function niceStep(span, n) {
   const raw = span / n, e = 10 ** Math.floor(Math.log10(raw)), m = raw / e;
   return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * e;
 }
 
-function drawScene() {
+function drawRuler() {
   const k = calc(), RX = x => RX0 + x / k.d * (RX1 - RX0);
-  let g = `<defs><filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7"/></filter></defs>`;
-
-  // ruler: reaction in grey, braking in red, with the car's position
+  let g = '';
+  // reaction in grey, braking in red, with the car's position
   const xr = RX(k.dr);
   if (k.dr > 0) g += `<rect class="seg-react" x="${RX0}" y="42" width="${xr - RX0}" height="10"/>`;
   g += `<rect class="seg-brake" x="${xr}" y="42" width="${RX1 - xr}" height="10"/>`;
@@ -120,45 +111,8 @@ function drawScene() {
   if (k.dr > 0 && xr - RX0 > 110) g += `<text class="seg-label" x="${RX0}" y="32">${t('scene.react')} · ${fmt(k.dr)} m</text>`;
   if (RX1 - xr > 110) g += `<text class="seg-label red" x="${RX1}" y="32" text-anchor="end">${t('scene.brake')} · ${fmt(k.db)} m</text>`;
   g += `<rect class="pos" id="pos" x="${RX0 - 1.5}" y="36" width="3" height="22"/>`;
-
-  // direction of travel
-  g += `<text class="small" x="560" y="128" text-anchor="end">${t('scene.dir')}</text>
-    <line class="dir" x1="470" y1="140" x2="548" y2="140"/><path class="dir-head" d="M560 140 l-14 -6 v12 z"/>`;
-
-  // road, scrolling dashes
-  g += `<line class="ground" x1="0" y1="${GROUND}" x2="600" y2="${GROUND}"/><g id="road">`;
-  for (let x = -40; x <= 640; x += 40) g += `<line class="dash" x1="${x}" y1="${GROUND + 12}" x2="${x + 18}" y2="${GROUND + 12}"/>`;
-  g += '</g>';
-  g += `<ellipse class="shadow" cx="300" cy="${GROUND + 2}" rx="215" ry="6"/>`;
-
-  // body, pitching nose down under braking (rotation about the middle of the wheelbase)
-  g += `<g id="body">
-    <path class="body" d="M105,310 L105,278 C108,260 125,250 150,246 L215,238 C245,210 285,196 330,196 C365,196 392,210 418,236 L470,246 C488,250 495,264 495,280 L495,310 Z"/>
-    <path class="glass" d="M232,236 C255,214 288,204 325,204 C352,204 375,214 396,234 Z"/>
-    <path class="shine" d="M140,262 C250,255 380,255 482,262"/>
-    ${WHEELS.map(x => `<path class="arch" d="M${x - 46},311 A46,46 0 0 1 ${x + 46},311 Z"/>`).join('')}
-  </g>`;
-
-  // wheels: tyre, glowing disc, caliper, rotating spokes
-  WHEELS.forEach((x, i) => {
-    g += `<g transform="translate(${x} ${CY})">
-      <circle class="tyre" r="${R}"/>
-      <circle class="glow" id="glow${i}" r="30" opacity="0" filter="url(#glow)"/>
-      <circle class="disc" id="disc${i}" r="26"/>
-      <rect class="caliper" x="-9" y="-31" width="18" height="12" transform="rotate(-35)"/>
-      <g id="spin${i}">`;
-    for (let s = 0; s < 5; s++) {
-      const a = s * 2 * Math.PI / 5;
-      g += `<line class="spoke" x1="${7 * Math.cos(a)}" y1="${7 * Math.sin(a)}" x2="${25 * Math.cos(a)}" y2="${25 * Math.sin(a)}"/>`;
-    }
-    g += `<circle class="hub" r="7"/></g></g>`;
-  });
-
-  $('scene').innerHTML = g;
-  ref = {
-    pos: $('pos'), road: $('road'), body: $('body'), RX,
-    spin: [0, 1].map(i => $(`spin${i}`)), disc: [0, 1].map(i => $(`disc${i}`)), glow: [0, 1].map(i => $(`glow${i}`)),
-  };
+  $('ruler').innerHTML = g;
+  ref = { pos: $('pos'), RX };
 }
 
 // ---------------------------------------------------------------- braking power against time
@@ -199,16 +153,14 @@ function drawChart() {
   cref = { X, Y, line: $('c-line'), dot: $('c-dot') };
 }
 
-// ---------------------------------------------------------------- animation
+// ---------------------------------------------------------------- readouts that follow the stop
 function live() {
   const k = calc(), running = sim.phase !== 'idle', s = running ? at(k, sim.t) : { v: k.v0, x: 0, P: 0 };
-  const Ed = 0.5 * k.Me * (k.v0 * k.v0 - s.v * s.v), dT = SIGMA * Ed / (k.c.md * k.c.c);
+  const Ed = 0.5 * k.Me * (k.v0 * k.v0 - s.v * s.v);
   $('h-speed').innerHTML = `${fmt(s.v * 3.6)}<small>km/h</small>`;
   $('h-power').innerHTML = hud(fmtP(s.P));
   $('h-energy').innerHTML = hud(fmtE(Ed));
   ref.pos.setAttribute('x', ref.RX(s.x) - 1.5);
-  ref.disc.forEach(d => d.setAttribute('fill', heat(dT)));
-  ref.glow.forEach(d => { d.setAttribute('fill', heat(dT)); d.setAttribute('opacity', Math.min(0.9, dT / 350)); });
   for (const el of [cref.line, cref.dot]) el.setAttribute('visibility', running ? 'visible' : 'hidden');
   if (running) {
     const x = cref.X(Math.min(sim.t, k.T)), y = cref.Y(s.P);
@@ -218,33 +170,38 @@ function live() {
   const speedup = Math.max(1, k.T / MAX_SHOW);
   $('fast').hidden = !(running && speedup > 1.05);
   $('fast').textContent = t('warn.fast').replace('{k}', fmt(speedup, 1));
-  return { k, s, speedup };
+  return s;
 }
 
-let last = performance.now();
-function frame(now) {
-  const dt = Math.min(0.25, (now - last) / 1000);   // generous cap: a slow screen must not slow the stop down
-  last = now;
-  if (ref.road) {
+// ---------------------------------------------------------------- 3D car
+const stage = createCarStage($('stage'), { model: 'porsche_911' });
+document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => {
+  stage.setView(b.dataset.view);
+  document.querySelectorAll('[data-view]').forEach(o => o.setAttribute('aria-pressed', o === b));
+}));
+
+stage.ready.then(geom => {
+  let travel = 0, angle = 0;
+  stage.onFrame(dt => {
     const k = calc(), speedup = Math.max(1, k.T / MAX_SHOW), dts = dt * speedup;
     if (sim.phase === 'react' || sim.phase === 'brake') {
       sim.t += dts;
       sim.phase = sim.t < k.c.tr ? 'react' : 'brake';
       if (sim.t >= k.T) { sim.t = k.T; sim.phase = 'stop'; lock(false); }
     }
-    const { s } = live();
-    const vis = 1.6 * s.v * 3.6;   // px/s: the road scrolls slower than life, in proportion to the speed
-    offset = (offset - vis * dts) % 40;
-    angle += vis * dts / R;
-    const target = sim.phase === 'brake' ? Math.min(3, 0.8 * p.g) : 0;   // degrees, nose down
+    const s = live();
+    // the floor goes by slower than life at high speed (at most 15 m/s), the wheels roll on it
+    const ds = s.v * Math.min(1, 15 / k.v0) * dts;
+    travel += ds;
+    angle += ds / geom.radius;
+    stage.setTravel(travel);
+    stage.spinWheels(angle);
+    // nose down while braking, eased in and out (about 1 degree per g, at most 1.5)
+    const target = sim.phase === 'brake' ? -Math.min(1.5, p.g) * Math.PI / 180 : 0;
     sim.pitch += (target - sim.pitch) * Math.min(1, dt * 6);
-    ref.road.setAttribute('transform', `translate(${offset} 0)`);
-    ref.body.setAttribute('transform', `rotate(${sim.pitch} 300 ${CY})`);
-    ref.spin.forEach(el => el.setAttribute('transform', `rotate(${angle * 180 / Math.PI})`));
-  }
-  requestAnimationFrame(frame);
-}
-requestAnimationFrame(frame);
+    stage.setPitch(sim.pitch, geom.xRear + 0.6 * (geom.xFront - geom.xRear), 0.35);
+  });
+});
 
 setRanges();
 onLang(() => { refresh(); });

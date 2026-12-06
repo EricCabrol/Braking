@@ -16,6 +16,18 @@ const VIEWS = {
 };
 const TILE = 2; // m, floor grid pitch
 
+// Models in one file, as downloaded: the wheels are detached by node name when the model loads, then the
+// whole car is turned to face +X, scaled to its real wheelbase and set on the floor. Models not listed
+// here come as two prepared files, <model>.glb (body) and <model>_wheels.glb (wheel_fl ... wheel_rr).
+const MODELS = {
+  porsche_911: {
+    file: 'porsche_911_gt3_rs.glb', wheelbase: 2.453,   // 911 GT3 RS (991.1), m
+    // node names as three.js gives them: GLTFLoader drops the dots (WheelFL.002 -> WheelFL002)
+    wheels: { wheel_fl: 'WheelFL002', wheel_fr: 'WheelFR002', wheel_rl: 'WheelBL002', wheel_rr: 'WheelBR002' },
+    hide: ['lights_'],   // light-glow planes made for another engine: opaque black here
+  },
+};
+
 function gridTexture() {
   const n = 256, c = document.createElement('canvas');
   c.width = c.height = n;
@@ -83,16 +95,60 @@ export function createCarStage(el, { model = 'alpine_a110' } = {}) {
 
   const loader = new GLTFLoader(), base = rootUrl('assets/models/');
   const load = url => new Promise((res, rej) => loader.load(url, res, undefined, rej));
-  const ready = Promise.all([load(`${base}${model}.glb`), load(`${base}${model}_wheels.glb`)]).then(([b, w]) => {
-    b.scene.traverse(o => { if (o.isMesh) o.castShadow = true; });
+  const shadows = root => root.traverse(o => { if (o.isMesh) o.castShadow = true; });
+
+  // two prepared files: the wheel nodes already sit at the wheel centres
+  function fromTwoFiles([b, w]) {
+    shadows(b.scene);
     bodyRoot.add(b.scene);
     for (const name of ['wheel_fl', 'wheel_fr', 'wheel_rl', 'wheel_rr']) {
       const node = w.scene.getObjectByName(name);
       if (!node) continue;
-      node.traverse(o => { if (o.isMesh) o.castShadow = true; });
+      shadows(node);
       car.add(node); // keeps its own translation: wheel centre
       wheels.push(node);
     }
+  }
+
+  // one downloaded file: orient, scale and place the car, then hang each wheel on a group at its centre
+  function fromRig(gltf, rig) {
+    const root = gltf.scene, orient = new THREE.Group();
+    root.traverse(o => { if ((rig.hide || []).some(h => o.name.startsWith(h))) o.visible = false; });
+    shadows(root);
+    orient.add(root);
+    bodyRoot.add(orient);
+    const centres = () => {
+      car.updateMatrixWorld(true);
+      return Object.fromEntries(Object.entries(rig.wheels).map(([k, name]) =>
+        [k, new THREE.Box3().setFromObject(root.getObjectByName(name)).getCenter(new THREE.Vector3())]));
+    };
+    const mid = (a, b) => a.clone().add(b).multiplyScalar(0.5);
+    let c = centres();
+    const d = mid(c.wheel_fl, c.wheel_fr).sub(mid(c.wheel_rl, c.wheel_rr));
+    orient.rotation.y = Math.atan2(d.z, d.x);                  // front axle towards +X
+    orient.scale.setScalar(rig.wheelbase / Math.hypot(d.x, d.z));
+    c = centres();
+    let ground = Infinity;
+    for (const name of Object.values(rig.wheels)) ground = Math.min(ground, new THREE.Box3().setFromObject(root.getObjectByName(name)).min.y);
+    const m = mid(mid(c.wheel_fl, c.wheel_fr), mid(c.wheel_rl, c.wheel_rr));
+    orient.position.set(-m.x, -ground, -m.z);                  // wheelbase centred on x = 0, tyres on the floor
+    c = centres();
+    for (const [k, name] of Object.entries(rig.wheels)) {
+      const g = new THREE.Group();
+      g.name = k;
+      g.position.copy(c[k]);
+      car.add(g);
+      g.updateMatrixWorld(true);
+      g.attach(root.getObjectByName(name));                    // keeps its place: it now spins about the group's Z
+      wheels.push(g);
+    }
+  }
+
+  const rig = MODELS[model];
+  const ready = (rig
+    ? load(`${base}${rig.file}`).then(g => fromRig(g, rig))
+    : Promise.all([load(`${base}${model}.glb`), load(`${base}${model}_wheels.glb`)]).then(fromTwoFiles)
+  ).then(() => {
     const front = wheels.filter(n => n.name.includes('_f')), rear = wheels.filter(n => n.name.includes('_r'));
     const avg = (arr, k) => arr.reduce((s, n) => s + n.position[k], 0) / arr.length;
     geom.xFront = avg(front, 'x');

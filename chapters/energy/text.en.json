@@ -29,8 +29,8 @@
   "hud.energy": "Energy dissipated",
   "view.quarter": "3/4",
   "view.side": "Side",
-  "legend": "At the top, the stopping distance: reaction (grey, 1 s during which the car has not braked yet), then braking (red). The floor goes by slower than in real life, and long stops are sped up. The car shown is the same whichever vehicle is chosen. Rotating parts: +4 % of mass. No reaction time for the F1: the driver brakes at a marker.",
-  "credit": "3D model: “porsche 911 gt3 rs (991.1)” by amogusstrikesback2, <a href='http://creativecommons.org/licenses/by/4.0/' target='_blank' rel='noopener'>CC BY 4.0</a> (<a href='https://sketchfab.com/3d-models/porsche-911-gt3-rs-9911-bb281f892ee94a07abe37e3ac8935f49' target='_blank' rel='noopener'>source</a>), wheels split off on loading and rescaled.",
+  "legend": "At the top, the stopping distance: reaction (grey, 1 s during which the car has not braked yet), then braking (red). The floor goes by slower than in real life, and long stops are sped up. The Porsche stands for all three road cars. Rotating parts: +4 % of mass. No reaction time for the F1: the driver brakes at a marker.",
+  "credit": "3D models: “porsche 911 gt3 rs (991.1)” by amogusstrikesback2 (<a href='https://sketchfab.com/3d-models/porsche-911-gt3-rs-9911-bb281f892ee94a07abe37e3ac8935f49' target='_blank' rel='noopener'>source</a>) and “Mercedes F1 W14 [FREE!!]” by 3dblender_1 (<a href='https://skfb.ly/oFSYv' target='_blank' rel='noopener'>source</a>), both <a href='http://creativecommons.org/licenses/by/4.0/' target='_blank' rel='noopener'>CC BY 4.0</a>. Wheels split off on loading, rescaled; F1 simplified, logos removed.",
 
   "scene.react": "Reaction",
   "scene.brake": "Braking",

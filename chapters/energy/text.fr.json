@@ -29,8 +29,8 @@
   "hud.energy": "Énergie dissipée",
   "view.quarter": "3/4",
   "view.side": "Profil",
-  "legend": "En haut, la distance d’arrêt : la réaction (gris, 1 s pendant laquelle la voiture n’a pas encore freiné), puis le freinage (rouge). Le sol défile plus lentement qu’en réalité, et les arrêts longs sont accélérés. La voiture affichée est la même quel que soit le véhicule choisi. Pièces en rotation : +4 % de masse. Pas de temps de réaction pour la F1 : le pilote freine à un repère.",
-  "credit": "Modèle 3D : « porsche 911 gt3 rs (991.1) » par amogusstrikesback2, <a href='http://creativecommons.org/licenses/by/4.0/' target='_blank' rel='noopener'>CC BY 4.0</a> (<a href='https://sketchfab.com/3d-models/porsche-911-gt3-rs-9911-bb281f892ee94a07abe37e3ac8935f49' target='_blank' rel='noopener'>source</a>), roues séparées au chargement et mise à l’échelle.",
+  "legend": "En haut, la distance d’arrêt : la réaction (gris, 1 s pendant laquelle la voiture n’a pas encore freiné), puis le freinage (rouge). Le sol défile plus lentement qu’en réalité, et les arrêts longs sont accélérés. La Porsche représente les trois voitures de route. Pièces en rotation : +4 % de masse. Pas de temps de réaction pour la F1 : le pilote freine à un repère.",
+  "credit": "Modèles 3D : « porsche 911 gt3 rs (991.1) » par amogusstrikesback2 (<a href='https://sketchfab.com/3d-models/porsche-911-gt3-rs-9911-bb281f892ee94a07abe37e3ac8935f49' target='_blank' rel='noopener'>source</a>) et « Mercedes F1 W14 [FREE!!] » par 3dblender_1 (<a href='https://skfb.ly/oFSYv' target='_blank' rel='noopener'>source</a>), tous deux sous <a href='http://creativecommons.org/licenses/by/4.0/' target='_blank' rel='noopener'>CC BY 4.0</a>. Roues séparées au chargement, mise à l’échelle ; F1 simplifiée et sans logos.",
 
   "scene.react": "Réaction",
   "scene.brake": "Freinage",

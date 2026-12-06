@@ -26,6 +26,10 @@ const MODELS = {
     wheels: { wheel_fl: 'WheelFL002', wheel_fr: 'WheelFR002', wheel_rl: 'WheelBL002', wheel_rr: 'WheelBR002' },
     hide: ['lights_'],   // light-glow planes made for another engine: opaque black here
   },
+  mercedes_w14: {
+    file: 'mercedes_w14.glb', wheelbase: 3.6,             // F1 2023, m (lightened file: tools/lighten_w14.mjs)
+    wheels: { wheel_fl: 'wheel_fl', wheel_fr: 'wheel_fr', wheel_rl: 'wheel_rl', wheel_rr: 'wheel_rr' },
+  },
 };
 
 function gridTexture() {
@@ -96,31 +100,37 @@ export function createCarStage(el, { model = 'alpine_a110' } = {}) {
   const loader = new GLTFLoader(), base = rootUrl('assets/models/');
   const load = url => new Promise((res, rej) => loader.load(url, res, undefined, rej));
   const shadows = root => root.traverse(o => { if (o.isMesh) o.castShadow = true; });
+  // precise: the box of the vertices, not of the rotated local box (a rotated wheel would look bigger)
+  const box = o => new THREE.Box3().setFromObject(o, true);
 
+  // Each model is built once, hidden: its body under bodyRoot, its wheels under car. setModel shows one.
   // two prepared files: the wheel nodes already sit at the wheel centres
-  function fromTwoFiles([b, w]) {
+  function fromTwoFiles([b, w], body, spun) {
     shadows(b.scene);
-    bodyRoot.add(b.scene);
+    body.add(b.scene);
     for (const name of ['wheel_fl', 'wheel_fr', 'wheel_rl', 'wheel_rr']) {
       const node = w.scene.getObjectByName(name);
       if (!node) continue;
       shadows(node);
+      node.visible = false;
       car.add(node); // keeps its own translation: wheel centre
-      wheels.push(node);
+      spun.push(node);
     }
   }
 
   // one downloaded file: orient, scale and place the car, then hang each wheel on a group at its centre
-  function fromRig(gltf, rig) {
+  function fromRig(gltf, rig, body, spun) {
     const root = gltf.scene, orient = new THREE.Group();
     root.traverse(o => { if ((rig.hide || []).some(h => o.name.startsWith(h))) o.visible = false; });
     shadows(root);
     orient.add(root);
-    bodyRoot.add(orient);
+    body.add(orient);
+    const pitch = pivot.rotation.z;
+    pivot.rotation.z = 0;                                      // measure in the car's frame
     const centres = () => {
       car.updateMatrixWorld(true);
       return Object.fromEntries(Object.entries(rig.wheels).map(([k, name]) =>
-        [k, new THREE.Box3().setFromObject(root.getObjectByName(name)).getCenter(new THREE.Vector3())]));
+        [k, box(root.getObjectByName(name)).getCenter(new THREE.Vector3())]));
     };
     const mid = (a, b) => a.clone().add(b).multiplyScalar(0.5);
     let c = centres();
@@ -129,40 +139,77 @@ export function createCarStage(el, { model = 'alpine_a110' } = {}) {
     orient.scale.setScalar(rig.wheelbase / Math.hypot(d.x, d.z));
     c = centres();
     let ground = Infinity;
-    for (const name of Object.values(rig.wheels)) ground = Math.min(ground, new THREE.Box3().setFromObject(root.getObjectByName(name)).min.y);
+    for (const name of Object.values(rig.wheels)) ground = Math.min(ground, box(root.getObjectByName(name)).min.y);
     const m = mid(mid(c.wheel_fl, c.wheel_fr), mid(c.wheel_rl, c.wheel_rr));
     orient.position.set(-m.x, -ground, -m.z);                  // wheelbase centred on x = 0, tyres on the floor
     c = centres();
     for (const [k, name] of Object.entries(rig.wheels)) {
       const g = new THREE.Group();
       g.name = k;
+      g.visible = false;
       g.position.copy(c[k]);
       car.add(g);
       g.updateMatrixWorld(true);
       g.attach(root.getObjectByName(name));                    // keeps its place: it now spins about the group's Z
-      wheels.push(g);
+      spun.push(g);
     }
+    pivot.rotation.z = pitch;
   }
 
-  const rig = MODELS[model];
-  const ready = (rig
-    ? load(`${base}${rig.file}`).then(g => fromRig(g, rig))
-    : Promise.all([load(`${base}${model}.glb`), load(`${base}${model}_wheels.glb`)]).then(fromTwoFiles)
-  ).then(() => {
-    const front = wheels.filter(n => n.name.includes('_f')), rear = wheels.filter(n => n.name.includes('_r'));
-    const avg = (arr, k) => arr.reduce((s, n) => s + n.position[k], 0) / arr.length;
-    geom.xFront = avg(front, 'x');
-    geom.xRear = avg(rear, 'x');
-    geom.radius = avg(wheels, 'y');
-    geom.trackHalf = Math.abs(front[0].position.z);
-    return geom;
-  });
+  function build(name) {
+    const rig = MODELS[name], body = new THREE.Group(), spun = [];
+    body.visible = false;
+    bodyRoot.add(body);
+    return (rig
+      ? load(`${base}${rig.file}`).then(g => fromRig(g, rig, body, spun))
+      : Promise.all([load(`${base}${name}.glb`), load(`${base}${name}_wheels.glb`)]).then(r => fromTwoFiles(r, body, spun))
+    ).then(() => {
+      // framing: the views are made for a 4.6 m car centred on x = 0; a longer car moves the camera back
+      body.visible = true;
+      car.updateMatrixWorld(true);
+      const b = new THREE.Box3();
+      for (const o of [body, ...spun]) o.traverseVisible(m => { if (m.isMesh) b.expandByObject(m, true); });
+      body.visible = false;
+      const fit = { cx: (b.min.x + b.max.x) / 2, zoom: Math.max(1, (b.max.x - b.min.x) / 4.6) };
+      return { body, wheels: spun, fit };
+    });
+  }
+
+  // show one model (loaded on first use); wheels and geom are updated in place, so chapters keep their references
+  const loading = {}, loaded = {};
+  let wanted = null, fit = { cx: 0, zoom: 1 };
+  function setModel(name) {
+    wanted = name;
+    loading[name] ??= build(name).then(m => (loaded[name] = m));
+    return loading[name].then(shown => {
+      if (wanted !== name) return geom;                        // another model was asked for meanwhile
+      for (const [n, m] of Object.entries(loaded)) {
+        m.body.visible = n === name;
+        m.wheels.forEach(w => (w.visible = n === name));
+      }
+      const first = !wheels.length;
+      wheels.length = 0;
+      wheels.push(...shown.wheels);
+      fit = shown.fit;
+      setView(view, first);
+      const front = wheels.filter(n => n.name.includes('_f')), rear = wheels.filter(n => n.name.includes('_r'));
+      const avg = (arr, k) => arr.reduce((s, n) => s + n.position[k], 0) / arr.length;
+      geom.xFront = avg(front, 'x');
+      geom.xRear = avg(rear, 'x');
+      geom.radius = avg(wheels, 'y');
+      geom.trackHalf = Math.abs(front[0].position.z);
+      return geom;
+    });
+  }
+  const ready = setModel(model);
 
   // camera views, with a short eased move
-  let move = null;
+  let move = null, view = 'quarter';
   function setView(name, instant = false) {
-    const v = VIEWS[name];
-    const to = { pos: new THREE.Vector3(...v.pos), target: new THREE.Vector3(...v.target) };
+    const v = VIEWS[name], shift = new THREE.Vector3(fit.cx, 0, 0);
+    view = name;
+    const target = new THREE.Vector3(...v.target).add(shift);
+    const to = { pos: new THREE.Vector3(...v.pos).add(shift).sub(target).multiplyScalar(fit.zoom).add(target), target };
     if (instant) { camera.position.copy(to.pos); controls.target.copy(to.target); controls.update(); return; }
     move = { from: { pos: camera.position.clone(), target: controls.target.clone() }, to, t: 0 };
   }
@@ -224,7 +271,7 @@ export function createCarStage(el, { model = 'alpine_a110' } = {}) {
   }
 
   return {
-    THREE, scene, camera, car, bodyRoot, wheels, geom, ready,
+    THREE, scene, camera, car, bodyRoot, wheels, geom, ready, setModel,
     setView, setPitch, spinWheels, setTravel, label,
     onFrame: fn => frameFns.push(fn),
   };

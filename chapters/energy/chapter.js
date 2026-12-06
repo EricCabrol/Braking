@@ -1,6 +1,6 @@
 // Chapter "Braking means heating": a car brakes to a stop at constant deceleration. Kinetic energy, braking power
 // against engine power, stopping distance, and the temperature rise of the discs (no cooling: an order of magnitude).
-// The car is the 3D 911 of car-stage.js, whatever the vehicle chosen.
+// The 3D car of car-stage.js: the 911 for the road cars, the W14 for the F1.
 import { initPage, t, fmt, onLang } from '../../assets/js/shell.js';
 import { createCarStage } from '../../assets/js/car-stage.js';
 
@@ -9,10 +9,10 @@ const ROT = 0.04;     // rotating parts (wheels, discs, drivetrain) add about 4 
 const SIGMA = 0.9;    // share of the heat that goes into the discs ("Braking system": 90 to 95 %)
 // M kg, engine kW, md total disc mass kg (cast iron c 500 J/kg/K, carbon 1000), gmax g, vmax km/h, reaction time s
 const CARS = {
-  city:  { M: 1100, P: 55,  md: 18,  c: 500,  gmax: 1.0, vmax: 180, v: 100, g: 0.9, tr: 1 },
-  sedan: { M: 1500, P: 110, md: 30,  c: 500,  gmax: 1.0, vmax: 230, v: 100, g: 1.0, tr: 1 },
-  gt:    { M: 1850, P: 480, md: 23,  c: 1000, gmax: 1.2, vmax: 320, v: 200, g: 1.1, tr: 1 },
-  f1:    { M: 800,  P: 750, md: 4.8, c: 1000, gmax: 5.0, vmax: 350, v: 300, g: 4.0, tr: 0 },
+  city:  { M: 1100, P: 55,  md: 18,  c: 500,  gmax: 1.0, vmax: 180, v: 100, g: 0.9, tr: 1, model: 'porsche_911' },
+  sedan: { M: 1500, P: 110, md: 30,  c: 500,  gmax: 1.0, vmax: 230, v: 100, g: 1.0, tr: 1, model: 'porsche_911' },
+  gt:    { M: 1850, P: 480, md: 23,  c: 1000, gmax: 1.2, vmax: 320, v: 200, g: 1.1, tr: 1, model: 'porsche_911' },
+  f1:    { M: 800,  P: 750, md: 4.8, c: 1000, gmax: 5.0, vmax: 350, v: 300, g: 4.0, tr: 0, model: 'mercedes_w14' },
 };
 const MAX_SHOW = 6;   // s: longer stops are played faster
 
@@ -50,6 +50,7 @@ document.querySelectorAll('[data-car]').forEach(b => b.addEventListener('click',
   Object.assign(p, { car: b.dataset.car, v: c.v, g: c.g });
   setRanges();
   reset();
+  stage.setModel(c.model);
 }));
 function setRanges() {
   const c = CARS[p.car];
@@ -174,7 +175,7 @@ function live() {
 }
 
 // ---------------------------------------------------------------- 3D car
-const stage = createCarStage($('stage'), { model: 'porsche_911' });
+const stage = createCarStage($('stage'), { model: CARS[p.car].model });
 document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => {
   stage.setView(b.dataset.view);
   document.querySelectorAll('[data-view]').forEach(o => o.setAttribute('aria-pressed', o === b));

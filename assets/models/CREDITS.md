@@ -22,4 +22,16 @@
 - Changes made: none to the file. When it loads, `assets/js/car-stage.js` splits off the four wheels, turns
   the car to face +X and scales it to the real wheelbase (2.453 m).
 
+## mercedes_w14.glb
+
+"Mercedes F1 W14 [FREE!!]" by 3dblender_1 is licensed under Creative Commons Attribution
+(http://creativecommons.org/licenses/by/4.0/).
+
+- Author: 3dblender_1 (https://sketchfab.com/3dblender_1)
+- Source: https://skfb.ly/oFSYv
+- Licence: CC-BY-4.0
+- Changes made: sponsor logos and their textures removed, meshes simplified (232k to 64k triangles),
+  wheel nodes renamed wheel_fl ... wheel_rr (`tools/lighten_w14.mjs`). When it loads, `assets/js/car-stage.js`
+  splits off the four wheels, turns the car to face +X and scales it to a 3.6 m wheelbase.
+
 Pages that show a model display its credit line; keep it when sharing the module or screenshots.

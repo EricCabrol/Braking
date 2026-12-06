@@ -1,0 +1,82 @@
+/* Calipers, pads, discs: what only this chapter draws. Shared lab and chart styles are in assets/css/lab.css. */
+
+/* ---------- disc and caliper (2D, in the stage, above the HUD) ---------- */
+.stage .brake-view { position: absolute; left: 0; right: 0; top: 24px; bottom: 120px; width: 100%; height: calc(100% - 144px); font-family: var(--font); }
+.brake-view .title { fill: var(--body-read); font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; }
+.brake-view .plain { fill: var(--body); font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+.brake-view .track { fill: #8a8a8a; }
+.brake-view .groove { fill: none; stroke: #9a9a9a; stroke-width: 0.8; }
+.brake-view .hat { fill: #5a5a5a; }
+.brake-view .bolt { fill: #2a2a2a; }
+.brake-view .bore { fill: #181818; }
+.brake-view .cal-outline { fill: rgba(24, 24, 24, 0.35); stroke: #d0d0d0; stroke-width: 1.5; stroke-dasharray: 5 4; }
+.brake-view .pad-face { fill: #3c3c3c; stroke: #e8e8e8; stroke-width: 1.5; }
+.brake-view .reff { fill: none; stroke: var(--primary); stroke-width: 2.5; stroke-dasharray: 8 5; }
+.brake-view .radius { stroke: #e8e8e8; stroke-width: 1.5; }
+.brake-view .leader { stroke: #b8b8b8; stroke-width: 1; stroke-dasharray: 2 3; }
+.brake-view .leader.red { stroke: var(--primary); }
+.brake-view .dim { fill: #e8e8e8; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.brake-view .dim.red { fill: var(--primary); }
+.brake-view text { paint-order: stroke; stroke: #181818; stroke-width: 4px; stroke-linejoin: round; }
+.brake-view .cheek { fill: #9a9a9a; }
+.brake-view .vanes { fill: #4a4a4a; }
+.brake-view .housing { fill: #3c3c3c; stroke: #6a6a6a; }
+.brake-view .piston { fill: #d0d0d0; }
+.brake-view .pad { fill: #7a7a7a; stroke: #2a2a2a; }
+.brake-view .cross { fill: none; stroke-width: 4; stroke-linejoin: round; }
+.brake-view .pin { stroke: #b8b8b8; stroke-width: 4; }
+.brake-view .carrier { fill: #5a5a5a; }
+
+/* ---------- torque against pressure ---------- */
+.chart .cp-line { stroke: #e8e8e8; stroke-width: 3; }
+.chart .cp-other { stroke: #8a8a8a; stroke-width: 1.5; stroke-dasharray: 6 4; }
+.chart .line-label { fill: #8a8a8a; font-size: 11px; font-weight: 600; }
+.chart .line-label.on { fill: #fff; }
+.chart .op { fill: var(--primary); stroke: #fff; stroke-width: 2; }
+
+/* ---------- lab readouts under the chart: 3 x 2 ---------- */
+.lab-chart .outs.results { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: var(--space-sm); }
+.outs.results .label { min-height: 2.7em; text-transform: none; letter-spacing: 0.3px; }
+@media (min-width: 1001px) and (max-width: 1299px) {
+  .lab-grid.three .lab-chart > .outs { width: min(100%, 760px); }
+}
+
+/* ---------- floating or fixed ---------- */
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xs); margin: var(--space-md) 0 var(--space-xs); }
+.card { border-top: 2px solid var(--primary); padding: var(--space-xs) 0 0; }
+.card h3 { color: var(--ink); font-size: 17px; font-weight: 600; margin: 0 0 var(--space-xxs); }
+.card p { color: var(--body-read); font-size: 14px; margin: 0 0 var(--space-xxs); }
+.card .label { display: block; margin-bottom: 2px; }
+@media (max-width: 1000px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .cards { grid-template-columns: 1fr; } }
+
+/* ---------- which disc ---------- */
+.discs .presets { margin-top: var(--space-sm); }
+.disc-desc { color: var(--body-read); font-size: var(--fs-read); min-height: 4.5em; }
+.disc-outs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.disc-outs b { font-size: 17px; }
+.disc-outs .wide { grid-column: 1 / -1; }
+.disc-fig svg { display: block; max-width: 560px; margin: 0 auto var(--space-xs); }
+.disc-fig text { paint-order: stroke; stroke: #181818; stroke-width: 4px; stroke-linejoin: round; }
+.disc-fig .title { fill: var(--body-read); font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; }
+.disc-fig .plain { fill: var(--body); font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+.disc-fig .iron { fill: #8a8a8a; }
+.disc-fig .ccm { fill: #4a4a4a; }
+.disc-fig .cc { fill: #2e2e2e; stroke: #4a4a4a; }
+.disc-fig .bell { fill: #c8c8c8; }
+.disc-fig .speck { fill: #6a6a6a; }
+.disc-fig .groove { fill: none; stroke: rgba(255, 255, 255, 0.12); stroke-width: 0.8; }
+.disc-fig .vane-gap { fill: #2a2a2a; }
+.disc-fig .vane { stroke: #8a8a8a; stroke-width: 4; }
+.disc-fig .hole { fill: #181818; }
+.disc-fig .slot { stroke: #3a3a3a; stroke-width: 3; stroke-linecap: round; }
+.disc-fig .cc-hole { stroke: #181818; stroke-width: 2; }
+.disc-fig .bolt { fill: #2a2a2a; }
+.disc-fig .bore { fill: #181818; }
+.disc-fig .axis-line { stroke: #6a6a6a; stroke-dasharray: 8 4 2 4; }
+
+/* ---------- phone: keep the HUD on one row ---------- */
+@media (max-width: 600px) {
+  .lab-grid.three .stage .hud { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xs); }
+  .lab-grid.three .stage .hud .value { font-size: 22px; }
+}

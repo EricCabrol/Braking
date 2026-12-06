@@ -40,7 +40,7 @@
       "path": "chapters/components/",
       "title": { "fr": "Étriers, plaquettes, disques", "en": "Calipers, pads, discs" },
       "summary": { "fr": "Étrier flottant ou à pistons opposés, disques pleins, ventilés, carbone.", "en": "Floating or opposed-piston calipers, solid, vented and carbon discs." },
-      "minutes": 20, "tags": ["road", "track"], "prerequisites": [], "status": "soon"
+      "minutes": 20, "tags": ["road", "track"], "prerequisites": [], "status": "ready"
     },
     {
       "id": "thermal",

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Étriers, plaquettes, disques</title>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/lab.css">
+<link rel="stylesheet" href="chapter.css">
+<script src="../../assets/js/mathjax-config.js"></script>
+<script src="../../vendor/mathjax/tex-svg.js" defer></script>
+</head>
+<body>
+<header id="site-header"></header>
+
+<main>
+  <!-- ============ hero ============ -->
+  <section class="hero chapter-hero">
+    <div class="wrap">
+      <span class="label red"><span data-ui="chapter"></span> <span data-chapter-number></span> · <span data-i18n="kicker"></span></span>
+      <h1 class="display-xl" data-i18n="title"></h1>
+      <p class="lead" data-i18n="lead"></p>
+      <div id="prereq"></div>
+    </div>
+  </section>
+
+  <!-- ============ lab: settings | disc and caliper | torque against pressure ============ -->
+  <section class="lab">
+    <div class="lab-grid three">
+      <aside class="panel">
+        <span class="label" data-i18n="lab.kicker"></span>
+        <h2 class="display-md" data-i18n="lab.title"></h2>
+        <p class="caption" data-i18n="lab.how"></p>
+
+        <span class="label sub" data-i18n="lab.caliper"></span>
+        <div class="presets" id="calipers"></div>
+
+        <div class="field key">
+          <div class="top"><span class="label" data-i18n="f.pressure"></span><output id="o-p"></output></div>
+          <input type="range" class="red" id="r-p" min="0" max="120" step="1" value="60">
+        </div>
+        <div class="field">
+          <div class="top"><span class="label" data-i18n="f.disc"></span><output id="o-d"></output></div>
+          <input type="range" id="r-d" min="260" max="420" step="5" value="300">
+        </div>
+
+        <span class="label sub" data-i18n="lab.pad"></span>
+        <div class="presets" id="pads"></div>
+      </aside>
+
+      <div class="stage" id="stage">
+        <svg id="brake" class="brake-view" viewBox="0 0 680 500" role="img"></svg>
+        <div class="hud specs">
+          <div class="spec"><div class="value" id="h-clamp">0</div><span class="label" data-i18n="hud.clamp"></span></div>
+          <div class="spec"><div class="value" id="h-torque">0</div><span class="label" data-i18n="hud.torque"></span></div>
+          <div class="spec"><div class="value red" id="h-cp">0</div><span class="label" data-i18n="hud.cp"></span></div>
+        </div>
+      </div>
+
+      <figure class="chart lab-chart">
+        <svg id="chart" viewBox="0 0 560 330" role="img"></svg>
+        <figcaption class="chart-legend caption">
+          <span><i class="ln white"></i><span data-i18n="chart.this"></span></span>
+          <span><i class="ln dash"></i><span data-i18n="chart.others"></span></span>
+        </figcaption>
+        <div class="outs results">
+          <div><span class="label" data-i18n="out.pistons"></span><b id="o-pistons"></b></div>
+          <div><span class="label" data-i18n="out.pad"></span><b id="o-pad"></b></div>
+          <div><span class="label" data-i18n="out.friction"></span><b id="o-friction"></b></div>
+          <div><span class="label" data-i18n="out.reffW"></span><b id="o-reffW" class="red"></b></div>
+          <div><span class="label" data-i18n="out.reffP"></span><b id="o-reffP"></b></div>
+          <div><span class="label" data-i18n="out.gap"></span><b id="o-gap"></b></div>
+        </div>
+      </figure>
+    </div>
+    <div class="wrap stage-notes">
+      <p class="caption" data-i18n="legend"></p>
+    </div>
+  </section>
+
+  <!-- ============ floating or fixed ============ -->
+  <section class="band">
+    <div class="wrap">
+      <span class="label" data-i18n="cmp.kicker"></span>
+      <h2 class="display-lg" data-i18n="cmp.title"></h2>
+      <p class="lead" data-i18n="cmp.text"></p>
+      <div class="cards" id="cards"></div>
+      <p class="caption" data-i18n="cmp.credit"></p>
+    </div>
+  </section>
+
+  <!-- ============ which disc ============ -->
+  <section class="band">
+    <div class="wrap cols-2 discs">
+      <div>
+        <span class="label" data-i18n="disc.kicker"></span>
+        <h2 class="display-lg" data-i18n="disc.title"></h2>
+        <div data-i18n="disc.text"></div>
+        <div class="presets" id="discs"></div>
+        <p class="disc-desc" id="disc-desc"></p>
+        <div class="outs disc-outs">
+          <div><span class="label" data-i18n="spec.mat"></span><b id="s-mat"></b></div>
+          <div><span class="label" data-i18n="spec.mass"></span><b id="s-mass"></b></div>
+          <div><span class="label" data-i18n="spec.temp"></span><b id="s-temp"></b></div>
+          <div><span class="label" data-i18n="spec.life"></span><b id="s-life"></b></div>
+          <div class="wide"><span class="label" data-i18n="spec.use"></span><b id="s-use"></b></div>
+        </div>
+      </div>
+      <figure class="chart disc-fig">
+        <svg id="disc" viewBox="0 0 560 320" role="img"></svg>
+        <figcaption class="caption" data-i18n="disc.note"></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ model ============ -->
+  <section class="band">
+    <div class="wrap">
+      <span class="label" data-i18n="model.kicker"></span>
+      <h2 class="display-lg" data-i18n="model.title"></h2>
+      <div class="cols-2">
+        <div>
+          <div data-i18n="model.intro"></div>
+          <div class="eq" data-i18n="model.clamp"></div>
+          <div class="eq" data-i18n="model.cp"></div>
+        </div>
+        <div>
+          <div class="eq" data-i18n="model.reff"></div>
+          <div data-i18n="model.hyp"></div>
+        </div>
+      </div>
+      <div class="cols-2">
+        <div class="note"><span class="label red" data-i18n="note.drum.label"></span><div data-i18n="note.drum"></div></div>
+        <div class="note"><span class="label red" data-i18n="note.drag.label"></span><div data-i18n="note.drag"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ track ============ -->
+  <section class="livery">
+    <div class="wrap">
+      <span class="label" data-i18n="track.kicker"></span>
+      <h2 class="display-lg" data-i18n="track.title"></h2>
+      <div class="cols-2 track-text" data-i18n="track.text"></div>
+    </div>
+  </section>
+
+  <!-- ============ takeaways ============ -->
+  <section class="light band">
+    <div class="wrap">
+      <span class="label" data-i18n="takeaways.kicker"></span>
+      <h2 class="display-lg" data-i18n="takeaways.title"></h2>
+      <ol class="takeaways">
+        <li><div data-i18n="takeaways.1"></div></li>
+        <li><div data-i18n="takeaways.2"></div></li>
+        <li><div data-i18n="takeaways.3"></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <nav id="chapter-nav"></nav>
+</main>
+
+<footer id="site-footer"></footer>
+<script type="module" src="chapter.js"></script>
+</body>
+</html>
